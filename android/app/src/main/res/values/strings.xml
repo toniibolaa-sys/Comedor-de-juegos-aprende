@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Comedor de Juegos</string>
+    <string name="title_activity_main">Comedor de Juegos</string>
+    <string name="package_name">com.comedordejuegos.app</string>
+    <string name="custom_url_scheme">com.comedordejuegos.app</string>
+</resources>
