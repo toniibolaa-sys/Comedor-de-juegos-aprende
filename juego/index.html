@@ -32,7 +32,6 @@ header .btn{min-height:44px;padding:6px 14px;font-size:16px}
 .land #pill{left:26%;right:26%;bottom:auto;top:1.5%}
 .toy,.piece,#chest{position:absolute}
 .toy svg,.piece svg,#chest svg{width:100%;height:auto;overflow:visible}
-#hoy{display:flex;gap:8px;flex:none}#hoy:empty{display:none}#hoy button{width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--wall) 45%,var(--card));display:grid;place-items:center;position:relative;padding:4px}#hoy button>svg{width:100%;height:100%}#hoy .ok>svg:first-child{opacity:.45}#hoy .ok>svg:last-child{position:absolute;width:26px;height:26px;right:-6px;top:-8px}.toy.toca svg{animation:toca 1.8s infinite}@keyframes toca{50%{filter:brightness(1.18) drop-shadow(0 0 7px #fff)}}
 .toy:active{transform:scale(1.08)}.toy.out svg{filter:brightness(0);opacity:.14}
 #chest{cursor:pointer}#chest.hit{filter:drop-shadow(0 0 0 var(--pink)) drop-shadow(0 0 10px #fff) brightness(1.15)}
 .toy.hit{outline:4px solid var(--pink);border-radius:12px}
@@ -40,7 +39,7 @@ header .btn{min-height:44px;padding:6px 14px;font-size:16px}
 </style>
 <main id="sala"><div id="ground"></div>
  <header><h1 id="title">Comedor de juegos</h1><button class="round" id="yo" aria-label="Cambiar de niño" hidden></button><button class="btn sec" id="adult">Adultos</button></header>
- <div id="stage0"><svg id="bg" aria-hidden="true"></svg><button id="lamp" aria-label="Encender o apagar la lámpara"></button><div id="hot"></div><button id="cat" aria-label="Bubbly"><span></span></button><div id="toys0"></div><button id="chest" aria-label="Baúl para recoger los juguetes"></button><div id="toys"></div><div id="pill"><p id="msg" aria-live="polite"></p><div id="hoy" role="group" aria-label="Hoy te toca"></div></div></div>
+ <div id="stage0"><svg id="bg" aria-hidden="true"></svg><button id="lamp" aria-label="Encender o apagar la lámpara"></button><div id="hot"></div><button id="cat" aria-label="Bubbly"><span></span></button><div id="toys0"></div><button id="chest" aria-label="Baúl para recoger los juguetes"></button><div id="toys"></div><div id="pill"><p id="msg" aria-live="polite"></p></div></div>
 </main>
 
 <style>
@@ -135,7 +134,7 @@ header .btn{min-height:44px;padding:6px 14px;font-size:16px}
 
 <style>
 @media(orientation:portrait) and (max-height:680px){#niv button{width:36px;height:36px}#niv{padding-bottom:4px}#stage .hole{width:80px;height:80px}#pc .p>div{zoom:.88}#stage .basket{min-height:100px}.carta svg{height:62px}.carta{padding:7px}.carta b{font-size:16px}.chic .cub{width:13vw;height:13vw}.block.bch{width:13.5vw;height:13.5vw}.bar{padding:6px 12px}#stage{min-height:0}#tg{padding:6px;gap:10px}#pc{padding:10px;gap:8px;min-height:110px}.cub{width:15vw;height:15vw}.block{width:13.5vw;height:13.5vw}.tower{min-height:0;height:248px}.cube{zoom:.78}.ring{zoom:.82}.peg::before{height:232px}.basket{min-height:120px}.hole{width:92px;height:92px}.spin{min-height:165px;padding-top:44px}.spin>b{font-size:32px}.spin .p svg{height:50px}#pc .p>div>svg[viewBox="0 0 18 62"]{height:70px}}
-@media(orientation:landscape) and (max-height:540px){h1{font-size:20px}.land #pill{font-size:13px;padding:3px 10px;left:26%;right:22%}.land #hoy button{width:38px;height:38px}#niv{padding:0 12px 2px;gap:6px}#niv button{width:34px;height:34px;font-size:16px}#stage .hole{width:74px;height:74px}#pc .p>div{zoom:.86}#stage .basket{min-height:104px;width:11.5vw;padding:5px;border-width:6px}#stage .fuera{min-height:60px;padding:4px}.bar{padding:6px 12px}.dots{min-height:8px}.dots i{width:9px;height:9px}#stage{min-height:0;flex-direction:row}#stage>.btn{margin:0 12px;flex:none}#tg{padding:6px;gap:8px}#pc{width:36%;flex:none;padding:8px;gap:8px;min-height:0;align-content:center}
+@media(orientation:landscape) and (max-height:540px){h1{font-size:20px}.land #pill{font-size:13px;padding:3px 10px;left:26%;right:22%}#niv{padding:0 12px 2px;gap:6px}#niv button{width:34px;height:34px;font-size:16px}#stage .hole{width:74px;height:74px}#pc .p>div{zoom:.86}#stage .basket{min-height:104px;width:11.5vw;padding:5px;border-width:6px}#stage .fuera{min-height:60px;padding:4px}.bar{padding:6px 12px}.dots{min-height:8px}.dots i{width:9px;height:9px}#stage{min-height:0;flex-direction:row}#stage>.btn{margin:0 12px;flex:none}#tg{padding:6px;gap:8px}#pc{width:36%;flex:none;padding:8px;gap:8px;min-height:0;align-content:center}
 .hole{width:88px;height:88px}.basket{width:14vw;min-height:130px}.spin{width:17vw;min-height:170px;padding-top:44px}.spin .p svg{height:50px}.spin>b{font-size:30px}.tower{min-height:0;height:min(266px,calc(100vh - 90px));width:130px}.peg{width:180px}.peg::before{height:100%}.cube{zoom:.78}.ring{zoom:.8}.cub,.chic .cub{width:min(14vh,56px);height:min(14vh,56px)}.block,.block.bch{width:min(13vh,50px);height:min(13vh,50px)}.big svg{width:auto;height:calc(100vh - 100px)}.thing{width:62px;height:62px;padding:6px}.pic svg{width:110px}.tray{min-height:60px}.eq{font-size:38px}.slot{width:56px;height:66px;font-size:36px}.tile{width:50px;height:60px;font-size:36px;line-height:54px}.guest svg{width:17vw}.ballbox{height:150px}
 #trace,#maze{min-height:0;height:100%;max-height:none}.strip{flex-direction:column;flex:none;width:86px;overflow:auto;padding:10px;margin:0;align-items:center}#yard,#land{min-height:0}#xil{padding:8px}#xil button{padding-bottom:12px}
 #books{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}#books b{font-size:13px;padding:5px}#page{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 22px;padding:8px 18px;align-content:center}#page>svg{grid-row:span 2;max-height:calc(100vh - 92px)}#page p{font-size:20px;min-height:0}#page nav{justify-content:center}.end{gap:10px}.end svg{width:80px}}
@@ -403,12 +402,6 @@ function drag(el,targets,drop,tap){let s=null;
 function fit(){const W=innerWidth,A=innerHeight;Y=W>A?H:V;const k=Math.min(W/Y.w,A/Y.h);const e=$('stage0').style;e.width=Y.w*k+'px';e.height=Y.h*k+'px';$('ground').style.height=(Y.h-Y.hz)*k+'px';$('sala').className=Y===H?'land':'';$('bg').setAttribute('viewBox',`0 0 ${Y.w} ${Y.h}`)}
 const pos=(x,y,w)=>`left:${x/Y.w*100}%;top:${y/Y.h*100}%;width:${w/Y.w*100}%`;
 const toysToday=()=>new Set(Object.keys(G).filter(i=>!st.ocu[i]));
-/* hoy te toca: cuentas, letras o idiomas, y algo libre. Cambia cada día y según la edad */
-function plan(){const d=iso();if(st.hoy?.d===d&&st.hoy.a===st.age&&st.hoy.l.every(i=>G[i]&&!st.ocu[i]))return st.hoy;
- const n=Math.round(new Date(d+'T12:00').getTime()/864e5),f=a=>a.filter(i=>G[i]&&!st.ocu[i]),e=st.age,A=e<3?['formas','colores','bola','anillas','torre']:e<4?['contar','colores','sumar','torre','formas']:['sumar','numeros','sumar','contar'],B=e<3?['cuento','cuidar','idiomas']:e<4?['letras','cuento','idiomas']:['letras','palabras','cuento','idiomas'],C=e<3?['xilo','pintar','oso','cubos','merienda','tren']:['pintar','xilo','bloques','tren','merienda','laberinto','princesas','cubos'];
- const l=[];for(const g of[A,B,C]){const q=f(g).filter(i=>!l.includes(i));if(q.length)l.push(q[n%q.length])}st.hoy={d,a:e,l,h:(st.hoy?.d===d?st.hoy.h:[]).filter(i=>l.includes(i))};save(true);return st.hoy}
-const hoyTxt=()=>{const p=plan(),q=p.l.filter(i=>!p.h.includes(i)),N={sumar:'sumar y restar',numeros:'seguir números',contar:'contar',formas:'las formas',colores:'los colores',bola:'la bola',anillas:'las anillas',torre:'la torre rosa',cuento:'un cuento',cuidar:'cuidar a Bubbly',idiomas:'inglés y francés',letras:'seguir letras',palabras:'formar palabras',xilo:'música',pintar:'pintar',oso:'el oso',cubos:'la pirámide',merienda:'la merienda',tren:'el tren',bloques:'construir',laberinto:'el laberinto',princesas:'las princesas'};return q.length?'Hoy te toca: '+q.map(i=>N[i]||G[i].n).join(', ').replace(/, ([^,]*)$/,' y $1')+'.':''};
-function hecho(id){const p=plan();if(!p.l.includes(id)||p.h.includes(id))return;p.h.push(id);save();return p.h.length===p.l.length}
 function room(){roll();queueMicrotask(()=>{if(!cur&&$('panel').hidden)chore()});fit();sel=null;const n=left(),ok=can(),fin0=st.done===iso(),closed=st.closed===iso()||fin0;
  $('title').textContent=st.name?`El comedor de ${st.name}`:'Comedor de juegos';
  
@@ -426,8 +419,6 @@ function room(){roll();queueMicrotask(()=>{if(!cur&&$('panel').hidden)chore()});
   :closed?(n?'Ayer quedaron juguetes fuera. Mételos en el baúl y mañana podrás jugar.':'Los juguetes descansan en el baúl. Mañana puedes jugar.')
   :st.pend?'Primero mete los juguetes en el baúl. Después puedes jugar.'
   :n?`Al baúl: quedan ${n}`:Object.keys(today().g).length?'Todo ordenado. Mañana puedes volver a jugar.':'Toca un juguete para jugar.';
- {const p=plan(),ver=ok&&p.l.length;$('hoy').innerHTML=ver?p.l.map(i=>`<button data-i="${i}" class="${p.h.includes(i)?'ok':''}" aria-label="${G[i].n}${p.h.includes(i)?', hecho':''}">${i==='pintar'?easel():G[i].i}${p.h.includes(i)?STAR:''}</button>`).join(''):'';if(ver&&!n)$('msg').textContent=p.h.length===p.l.length?'¡Lo de hoy está hecho!':'Hoy te toca';
-  if(ver)for(const i of p.l)if(!p.h.includes(i))document.querySelector(`.toy[data-g="${i}"]`)?.classList.add('toca')}
  $('toys').innerHTML='';
  Object.entries(st.mess).flatMap(([g,a])=>a.map(i=>[g,i])).sort((a,b)=>a[1]-b[1]).forEach(([g,i],j)=>{const e=document.createElement('button');e.className='p piece';e.dataset.toy=g;e.setAttribute('aria-label','Pieza de '+G[g].n);e.innerHTML=G[g].m(i);
   const k=Y.s[j%Y.s.length];e.style.cssText=pos(k[0],k[1],44);e.firstElementChild.style.transform=`rotate(${(j*47)%60-30}deg)`;$('toys').append(e);e._i=i;
@@ -451,7 +442,6 @@ function putBack(e,t){const g=e.dataset.toy;if(t!==$('chest')&&t.dataset.g!==g)r
  st.mess[g]=st.mess[g].filter(i=>i!==e._i);if(!st.mess[g].length)delete st.mess[g];toc(520);put++;if(left())say(put<=10?NUM[put]:String(put));
  if(!left()){today().tidy=true;st.pend=false;say(!can()?'Todo recogido. El oso se va a dormir. Mañana jugamos más.':'Todo ordenado. Mañana puedes volver a jugar.')}
  const all=!left();save();room();hop($('chest'),0,10);if(all){put=0;[...document.querySelectorAll('.toy'),$('cat')].forEach((x,i)=>hop(x,150+i*70,22));[523,659,784,1047].forEach((f,i)=>note(f,.6,.18,.1+i*.12))}else hop(document.querySelector('[data-g=oso]'),120,8);return true}
-$('hoy').onclick=e=>{const b=e.target.closest('[data-i]');if(b&&can())play(b.dataset.i)};
 $('chest').onclick=()=>{if(sel){const s=sel;pick(null);putBack(s,$('chest'))}else say($('msg').textContent)};
 $('toys0').onclick=e=>{const b=e.target.closest('.toy');if(!b)return;if(sel){const s=sel;pick(null);if(!putBack(s,b))toc(160,.12);return}
  roll();if(!can()){room();say($('msg').textContent);return}play(b.dataset.g)};
@@ -550,7 +540,7 @@ function chore(){const on=cPend()&&can()&&!left();if(!on){cStop();$('chore').hid
 let cLock=0;
 $('cok').onclick=()=>{if(Date.now()-cLock<900)return;cLock=Date.now();cStop();st.ch.i=(st.ch.i||0)+1;
  if(st.ch.i<cSteps().length){save();toc(620);note(784,.6,.22);chore();hop($('cart'),0,10);say(cSay());return}
- st.ch.done=true;today().c=st.cex?st.ch.k:'si';save();room();[523,659,784,1047].forEach((f,i)=>note(f,.6,.22,i*.12));[...document.querySelectorAll('.toy')].forEach((x,i)=>hop(x,i*60,18));say('¡Muy bien! '+(hoyTxt()||'Ahora, ¡a jugar!'))};
+ st.ch.done=true;today().c=st.cex?st.ch.k:'si';save();room();[523,659,784,1047].forEach((f,i)=>note(f,.6,.22,i*.12));[...document.querySelectorAll('.toy')].forEach((x,i)=>hop(x,i*60,18));say('¡Muy bien! Ahora, ¡a jugar!')};
 $('cad').onclick=()=>openGate('Solo adultos',null);
 $('cart').onclick=()=>say(cSay());
 $('cgo').onclick=()=>{let n=CH[cNow()].t,end=Date.now()+n*1000;$('cgo').hidden=true;$('ctime').hidden=false;cStop();const f=()=>{const r=Math.max(0,Math.ceil((end-Date.now())/1000));$('ctime').textContent=r?`${r/60|0}:${String(r%60).padStart(2,'0')}`:'¡Dientes limpios!';if(!r){cStop();[523,659,784].forEach((q,i)=>note(q,.6,.25,i*.15));say('¡Dientes limpios!')}};f();cIv=setInterval(f,500);say('¡A cepillar!')};
@@ -561,17 +551,17 @@ const ask=(t,v=t,lg='es')=>{$('ask').textContent=t;said=v;saidL=lg;say(v,lg)};
 const dots=(k,n)=>$('dots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('');
 function play(id){$('nudge').hidden=true;$('rep').style.visibility=id==='tele'?'hidden':'';if(id==='tele'&&!tvNext()){toc(200,.1);tip(tvDone()?'Hoy ya has visto tu capítulo. Mañana, otro.':'Todavía no hay ningún capítulo nuevo.');return}put=0;roll();tok++;if(!can()||(cPend()&&!left())){leave();return}
  st.mess[id]=st.age<2?[0]:[0,1];const d=today();d.tidy=false;d.g[id]=(d.g[id]||0)+1;save();
- cur={id,k:0,n:niv(id),err:0,t0:Date.now()};cur.a=NV[id]?.[cur.n]||3;nivs();
+ cur={id,k:0,n:niv(id),err:0};cur.a=NV[id]?.[cur.n]||3;nivs();
  $('play').hidden=false;$('sala').inert=true;$('back').focus({preventScroll:true});go()}
 const go=()=>{const g=G[cur.id];g.free?g.free():g.tr?trace():g.wire?maze():round()};
-function leave(){const ido=cur;tvStop();artSave?.();artSave=null;tok++;cur=null;$('nudge').hidden=true;const end=late()&&st.done!==iso();if(end)st.done=iso();let todo=false;if(ido&&(ido.fin||Date.now()-ido.t0>45000))todo=hecho(ido.id);save();hush();music();$('play').hidden=true;$('sala').inert=false;room();if(todo&&!end){say('¡Muy bien! Las tres cosas de hoy están hechas.');[523,659,784,1047].forEach((f,i)=>note(f,.6,.2,i*.12))}else if(left())say(end?'El oso tiene sueño. Hoy hemos terminado. Ahora, los juguetes al baúl':'Ahora, los juguetes al baúl')}
+function leave(){tvStop();artSave?.();artSave=null;tok++;cur=null;$('nudge').hidden=true;const end=late()&&st.done!==iso();if(end)st.done=iso();save();hush();music();$('play').hidden=true;$('sala').inert=false;room();if(left())say(end?'El oso tiene sueño. Hoy hemos terminado. Ahora, los juguetes al baúl':'Ahora, los juguetes al baúl')}
 function next(end){if(end)say(end);const my=++tok;cur.k++;dots(cur.k,G[cur.id].r);setTimeout(()=>{if(my!==tok||!cur)return;late()?leave():cur.k>=G[cur.id].r?fin():go()},end?2200:1300)}
 const STAR=S('0 0 24 24','<path d="M12 2l3 7 7 .6-5.400 4.800 1.700 7.100L12 17.600 5.700 21.500 7.400 14.400 2 9.600 9 9z" fill="#f5c21b" stroke="#4a2d45" stroke-width="1.800" stroke-linejoin="round"/>');
 function nivs(){const A=NV[cur.id]||[];$('niv').hidden=A.length<2;$('niv').innerHTML=(A.length<7?'<span>Nivel</span>':'')+A.map((_,i)=>`<button data-n="${i}" aria-pressed="${i===cur.n}" aria-label="Nivel ${i+1}${(st.lg[cur.id]||[]).includes(i)?', superado':''}">${i+1}${(st.lg[cur.id]||[]).includes(i)?STAR:''}</button>`).join('')}
-function nivel(n){const id=cur.id;hush();artSave?.();artSave=null;tok++;st.nv[id]=n;save();cur={id,k:0,n,a:NV[id][n],err:0,t0:cur.t0,fin:cur.fin};nivs();go()}
+function nivel(n){const id=cur.id;hush();artSave?.();artSave=null;tok++;st.nv[id]=n;save();cur={id,k:0,n,a:NV[id][n],err:0};nivs();go()}
 $('niv').onclick=e=>{const b=e.target.closest('[data-n]');if(b&&cur)nivel(+b.dataset.n)};
 /* superado con pocos fallos: estrella y se ofrece el siguiente. Con muchos, se propone uno más fácil */
-function fin(){cur.fin=true;const id=cur.id,n=cur.n,N=(NV[id]||[1]).length,bien=cur.err<=3;if(bien){const l=st.lg[id]??=[];if(!l.includes(n))l.push(n);st.nv[id]=Math.min(N-1,n+1)}else if(cur.err>=8&&n>0)st.nv[id]=n-1;save();nivs();
+function fin(){const id=cur.id,n=cur.n,N=(NV[id]||[1]).length,bien=cur.err<=3;if(bien){const l=st.lg[id]??=[];if(!l.includes(n))l.push(n);st.nv[id]=Math.min(N-1,n+1)}else if(cur.err>=8&&n>0)st.nv[id]=n-1;save();nivs();
  const sig=bien&&n<N-1,baja=!bien&&cur.err>=8&&n>0,t=bien?`¡Nivel ${n+1} conseguido!`:'¡Buen trabajo!';
  $('stage').innerHTML=`<div class="end">${bub({happy:1,love:1})}<h2>${t}</h2>${sig?`<button class="btn" id="sig">Ir al nivel ${n+2}</button>`:baja?`<button class="btn" id="sig">Probar el nivel ${n}</button>`:''}<button class="btn" id="again" style="background:var(--card);color:var(--ink)">Otra vez</button><button class="btn" id="tidy" style="background:var(--card);color:var(--ink)">Recoger</button></div>`;ask('',t);[523,659,784].forEach((f,i)=>note(f,.6,.2,i*.12));
  if($('sig'))$('sig').onclick=()=>nivel(sig?n+1:n-1);$('again').onclick=()=>nivel(n);$('tidy').onclick=leave}
@@ -720,7 +710,7 @@ function leer(b,k){const my=++tok,C=CU[b],last=k===C.p.length-1,t=C.p[k][2]+(las
  const ar=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M${d<0?'15 5l-7 7 7 7':'9 5l7 7-7 7'}"/></svg>`;
  $('stage').innerHTML=`<div id="page">${art(C.p[k])}<p></p><nav><button class="round" id="pv" aria-label="Página anterior">${ar(-1)}</button><button class="round" id="nx" aria-label="Página siguiente" style="background:var(--pink);color:var(--dark)">${ar(1)}</button></nav></div>`;
  const pr=document.querySelector('#page p'),yo=cur.a===2;if(yo){const sp=document.createElement('span');t.split(' ').forEach(w=>{const b=document.createElement('button');b.className='pal';b.textContent=w;b.onclick=()=>say(w.replace(/[^\p{L}\d]/gu,''));sp.append(b,' ')});pr.append(sp)}else pr.textContent=t;const fwd=()=>last?cuento():leer(b,k+1);
- if(last)cur.fin=true;$('nx').onclick=fwd;$('pv').onclick=()=>k?leer(b,k-1):cuento();
+ $('nx').onclick=fwd;$('pv').onclick=()=>k?leer(b,k-1):cuento();
  document.querySelectorAll('#page .sp').forEach(g=>g.onclick=()=>{hop(g,0,16);note(XF[rnd(8)],.6,.25)});
  if(yo){if(!k)say('Ahora lees tú. Toca una palabra para oírla');return}
  say((k?'':C.n+'. ')+t).then(ok=>{if(ok)setTimeout(()=>{if(my===tok&&cur&&!last)fwd()},1600)})}
@@ -766,7 +756,7 @@ function maze(){const g=G[cur.id],a=cur.a,ws=a<2?[W[cur.k%3]]:a<4?[W[cur.k%3],W[
  sv.addEventListener('pointermove',e=>{if(!h||e.pointerId!==h.id)return;const b=h.b,p=at(e);for(let r=0;r<4;r++){let m=b.i;for(let i=Math.max(0,b.i-8);i<=Math.min(b.n,b.i+8);i++)if(ds(b,i,p)<ds(b,m,p))m=i;if(m===b.i)break;b.i=m}put(b);
   if(b.i>=b.n-5){b.i=b.n-3;put(b);b.ok=1;h=null;toc(520);if(B.every(x=>x.ok))next('¡Ha llegado!')}});
  ['pointerup','pointercancel'].forEach(n=>sv.addEventListener(n,()=>h=null))}
-const empieza=()=>{unlock();$('start').hidden=true;room();setTimeout(()=>say(!$('chore').hidden?cSay():`¡Hola${st.name?', '+st.name:''}! ${hoyTxt()||'¿A qué jugamos?'}`),30)};
+const empieza=()=>{unlock();$('start').hidden=true;room();setTimeout(()=>say(!$('chore').hidden?cSay():`¡Hola${st.name?', '+st.name:''}! ¿A qué jugamos?`),30)};
 function elige(){const q=$('sq');$('sb').innerHTML=PF.l.length>1?'':bub({happy:1});q.innerHTML='';if(PF.l.length<2){const b=document.createElement('button');b.className='go';b.textContent='¡A jugar!';b.onclick=empieza;q.append(b);return}
  const d=document.createElement('div');d.style.display='contents';caras(d,id=>{cambia(id);empieza()},'cara');q.innerHTML='<h2>¿Quién juega?</h2>';q.append(d)}
 $('yo').onclick=()=>{hush();elige();$('start').hidden=false;say('¿Quién juega?')};load();
