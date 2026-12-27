@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>¿Cuál es igual?</title>
+<meta name="claude:search" content="Juego infantil de agilidad visual en español: dos cartas redondas llenas de dibujos o fotos comparten solo uno, y hay que tocarlo cuanto antes. De 2 a 6 dibujos por carta, para uno o dos jugadores en la misma pantalla.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>:root{--claro:#7fd0ee}</style><link rel="stylesheet" href="comun.css">
+<style>
+#mesa{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:0 8px 10px;touch-action:none}
+.disco{position:relative;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #2b1a52,0 8px 0 6px #2b1a5233;flex:none}
+.disco.r{box-shadow:0 0 0 7px var(--rojo)}.disco.z{box-shadow:0 0 0 7px var(--azul)}.disco.gira{transform:rotate(180deg)}.disco.espera{opacity:.45}
+.disco button{position:absolute;padding:0;background:none;min-height:0;border-radius:50%;touch-action:none}.disco button>*{width:100%;height:100%;pointer-events:none}
+.disco i{position:absolute;inset:0;display:block}.disco .si{background:#ffe27a;box-shadow:0 0 0 7px #ffe27a}
+.disco>b{position:absolute;right:0;top:0;min-width:44px;height:44px;border-radius:22px;color:#fff;background:var(--rojo);display:grid;place-items:center;font-size:22px;z-index:2}.disco.z>b{background:var(--azul)}
+.puntos{display:flex;gap:6px;justify-content:center;min-height:14px}.puntos i{width:13px;height:13px;border-radius:50%;background:#2b1a5233}.puntos i.on{background:var(--rojo)}
+@media(orientation:landscape){#mesa{flex-direction:row}.disco.gira{transform:none}}
+</style></head><body>
+<section id="juego" hidden><div class="barra"><button class="redondo" id="atras" aria-label="Dejar la partida"></button><p id="txt" role="status"></p></div><div class="puntos" id="pts"></div><div id="mesa"></div></section>
+<script src="comun.js"></script>
+<script>
+{
+const K=[2,3,4,5,6],R=10,META=7;let pool=[],A,B,C,k,ronda,t0,lock,tok=0,pun,fallos,ayuda;
+/* carta nueva: comparte exactamente un dibujo con cada una de las cartas dadas */
+function nueva(a,b){const out=[];if(!b)out.push(pick(a));else{const I=a.filter(x=>b.includes(x)),Q=a.filter(x=>!b.includes(x)),P=b.filter(x=>!a.includes(x));if(!Q.length||I.length&&azar()<.25)out.push(pick(I));else out.push(pick(Q),pick(P))}
+ const usa=new Set([...a,...(b||[])]),resto=mix(pool.filter(x=>!usa.has(x)));while(out.length<k)out.push(resto.pop());return mix(out)}
+window.nuevaCarta=nueva;
+/* reparto sin solaparse: anillo, y uno en el centro cuando son muchos */
+const sitios=n=>{const cen=n>4,m=cen?n-1:n,r=n===2?.46:cen?.63:.54,s=n===2?.84:n===3?.8:n===4?.7:cen&&m===4?.6:.6,g=Math.random()*6.28;const l=Array.from({length:m},(_,i)=>{const a=g+i/m*6.283;return{x:r*Math.cos(a),y:r*Math.sin(a),s:s*(.82+Math.random()*.18)}});if(cen)l.push({x:0,y:0,s:.56});return l};
+function disco(c,cls,z){const L=sitios(c.length),e=document.createElement('div');e.className='disco '+cls;e.style.width=e.style.height=z+'px';e.innerHTML=c.map((it,i)=>{const p=L[i],w=p.s*50;return`<button data-i="${i}" aria-label="${esc(it.n||'Foto')}" style="left:${50+p.x*50-w/2}%;top:${50+p.y*50-w/2}%;width:${w}%;height:${w}%;transform:rotate(${it.k[0]==='f'&&it.h.startsWith('<img')?Math.random()*50-25:Math.random()*360|0}deg)">${it.h}</button>`}).join('');return e}
+const tam=()=>{const m=$('mesa'),W=m.clientWidth,H=m.clientHeight,n=jug>1&&!RED?3:2;return Math.floor(W>H?Math.min(H*.88,W/n-30):Math.min(W*.86,H/n-26))};
+let E={};
+function dibuja(){const z=tam();if(z<60)return;const m=$('mesa');E.c=disco(C,'',z);if(RED){const j=yo();E.a=E.b=null;E[j?'b':'a']=disco(j?B:A,j?'z':'r',z);m.replaceChildren(E.c,E[j?'b':'a']);escucha(E[j?'b':'a'],j?B:A,j);marca();return}E.a=disco(A,jug>1?'r':'',z);E.b=jug>1?disco(B,'z gira',z):null;m.replaceChildren(...(jug>1?[E.b,E.c,E.a]:[E.c,E.a]));
+ if(jug>1){for(const[e,i]of[[E.a,0],[E.b,1]]){const b=document.createElement('b');b.textContent=pun[i];e.append(b)}escucha(E.a,A,0);escucha(E.b,B,1)}else{escucha(E.a,A,0);escucha(E.c,C,0)}
+ clearTimeout(ayuda);const my=tok;if(jug<2)ayuda=setTimeout(()=>{if(my===tok&&!lock)pista()},CFG.edad<4?9000:16000)}
+const comun=(x,y)=>x.find(i=>y.includes(i)),bot=(e,c,it)=>e.querySelector(`[data-i="${c.indexOf(it)}"]`);
+const pista=()=>{const it=comun(A,C);for(const[e,c]of[[E.a,A],[E.c,C]])bot(e,c,it).firstElementChild.classList.add('pista')};
+function escucha(e,c,j){const f=x=>{const b=x.target.closest('button');if(!b||lock||e.classList.contains('espera'))return;x.preventDefault();toca(c[b.dataset.i],b,j,e)};e.addEventListener('pointerdown',f);e.addEventListener('click',x=>{if(x.detail===0)f(x)})}
+function toca(it,b,j,e){const mia=j?B:A;if(it!==comun(mia,C)){mal();fallos++;b.firstElementChild.classList.remove('mal');void b.offsetWidth;b.firstElementChild.classList.add('mal');if(jug>1){e.classList.add('espera');setTimeout(()=>e.classList.remove('espera'),1200)}else if(fallos%3===0)pista();return}
+ if(RED){if(yo()){e.classList.add('espera');manda({pido:ronda})}else{manda({gana:0,r:ronda});premia(0)}return}
+ lock=true;clearTimeout(ayuda);bien();for(const[x,c]of[[E.c,C],[j?E.b:E.a,mia]])bot(x,c,it).classList.add('si');if(it.n)di(it.n);const my=tok;
+ if(jug>1){pun[j]++;e.querySelector('b').textContent=pun[j]}else{ronda++;puntos()}
+ setTimeout(()=>{if(my!==tok)return;if(jug>1&&pun[j]>=META){final(`¡Gana el ${j?'azul':'rojo'}!`,`<p>Rojo ${pun[0]}, azul ${pun[1]}</p>`);return}if(jug<2&&ronda>=R){fin();return}
+  if(j)B=C;else A=C;C=nueva(A,jug>1?B:null);lock=false;dibuja()},jug>1?900:750)}
+const marca=()=>$('txt').textContent=`Tú ${pun[yo()]} · El otro ${pun[1-yo()]}`;
+function premia(j){const my=tok,mia=j===yo(),c=j?B:A,it=comun(c,C);lock=true;pun[j]++;ronda++;marca();bot(E.c,C,it)?.classList.add('si');if(mia){bot(E[j?'b':'a'],c,it).classList.add('si');bien();if(it.n)di(it.n)}else mal();setTimeout(()=>{if(my!==tok)return;if(pun[j]>=META){perdio=!mia;final(mia?'¡Has ganado!':'Ha ganado el otro. ¡Revancha!',`<p>${pun[yo()]} a ${pun[1-yo()]}</p>`);return}if(j)B=C;else A=C;C=nueva(A,B);lock=false;dibuja()},900)}
+function red(m){const f=()=>{if(!RED)return;if(lock){setTimeout(f,100);return}if(m.pido!=null){if(m.pido===ronda){manda({gana:1,r:ronda});premia(1)}}else if(m.r===ronda)premia(m.gana)};f()}
+const puntos=()=>$('pts').innerHTML=jug>1?'':Array.from({length:R},(_,i)=>`<i class="${i<ronda?'on':''}"></i>`).join('');
+function fin(){const s=Math.round((performance.now()-t0)/1000),key=`comedor-igual-${CFG.id||''}-${k}`;let r=0;try{r=+localStorage.getItem(key)||0;if(!r||s<r)localStorage.setItem(key,s)}catch(e){}
+ final(r&&s<r?'¡Nuevo récord!':'¡Vista de lince!',`<p>${R} iguales en ${s} segundos.${r?` Tu mejor marca: ${Math.min(r,s)}.`:''}</p>`)}
+function jugar(){tok++;k=K[niv];pool=mazo(3*k+1);const s=mix(pool);A=s.slice(0,k);B=mix(pool).slice(0,k);C=nueva(A,jug>1?B:null);ronda=fallos=0;pun=[0,0];lock=false;t0=performance.now();puntos();$('txt').textContent=RED?'':jug>1?`Toca en tu carta el que está en el centro. Gana quien llegue a ${META}`:'¿Cuál está en las dos cartas?';dibuja();di(jug>1?'Busca en tu carta el que también está en el centro':'¿Cuál está en las dos cartas?')}
+$('atras').innerHTML=FLECHA;$('atras').onclick=()=>{tok++;clearTimeout(ayuda);inicio()};
+let zt=0;const ro=new ResizeObserver(()=>{if(!$('juego').hidden&&A&&!lock&&tam()!==zt){zt=tam();dibuja()}});ro.observe($('mesa'));
+const g=(k,x,y,s,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r} ${s/2} ${s/2}) scale(${s/60})">${DIB[k][1]}</g>`,d=(x,y)=>`<circle cx="${x}" cy="${y+6}" r="76" fill="#2b1a52" opacity=".2"/><circle cx="${x}" cy="${y}" r="76" fill="#2b1a52"/><circle cx="${x}" cy="${y}" r="70" fill="#fff"/>`;
+arranca({titulo:'¿Cuál es igual?',saludo:'¿Cuál es igual? Mira bien y toca deprisa.',fotos:1,dos:1,niveles:K.map(String),aria:i=>`${K[i]} dibujos en cada carta`,porEdad:e=>e<3?0:e<4?1:e<5?2:3,jugar,red,
+dibujo:svg(d(84,82)+g('estrella',58,16,50,10)+g('pez',22,74,48,-20)+g('casa',92,82,46,12)+d(218,104)+g('estrella',160,72,58,-25)+g('seta',222,48,46,18)+g('barco',208,110,52,-8),'0 0 300 190')});
+}
+</script></body></html>

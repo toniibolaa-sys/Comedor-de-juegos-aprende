@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Dos móviles</title>
+<meta name="claude:search" content="Entrada a las partidas entre dos móviles u ordenadores: se escribe el código de cuatro cifras que sale en el otro dispositivo y empieza el juego.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>:root{--claro:#a9e0dc}</style><link rel="stylesheet" href="comun.css">
+<style>
+#lib{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:16px;text-align:center}
+#tec{display:grid;grid-template-columns:repeat(3,minmax(0,92px));gap:10px;justify-content:center;width:100%}#tec button{min-height:62px;font-size:28px;border-radius:18px;box-shadow:0 4px 0 #0002}
+@media(orientation:landscape) and (max-height:540px){#lib{display:grid;grid-template-columns:1fr 1fr;align-content:center;justify-items:center;gap:8px 20px}#tec{grid-area:1/2/6/3;gap:7px}#tec button{min-height:52px}h1{font-size:26px}.cod b{height:62px;width:52px}}
+</style></head><body>
+<main id="lib"><button class="redondo" id="volver" aria-label="Volver al menú de juegos"></button><h1>Dos móviles</h1><p>Escribe el código que sale en el otro móvil</p><div class="cod" id="cod" aria-live="polite"></div><p class="nota" id="ms" role="status"></p><div id="tec"></div><p class="nota">Para crear una partida, entra en un juego y elige <b>«2 móviles»</b>. Se puede en Parejas, ¿Cuál es igual?, La tienda, 3 en raya, Canicas, Tazos, Luces, Chapas, La oca y Patitos.</p></main>
+<script src="comun.js"></script>
+<script>
+{
+let c='',oc=false;const ver=()=>{$('cod').innerHTML=[0,1,2,3].map(i=>`<b>${c[i]||''}</b>`).join('')};
+$('tec').innerHTML=['1','2','3','4','5','6','7','8','9','⌫','0'].map(t=>`<button data-t="${t}" aria-label="${t==='⌫'?'Borrar':t}">${t}</button>`).join('');
+function pon(t){if(oc)return;if(t==='⌫')c=c.slice(0,-1);else if(c.length<4)c+=t;nota(420+c.length*60,.08);ver();$('ms').textContent='';if(c.length===4){oc=true;$('ms').textContent='Buscando la partida…';avisa('redune',{c})}}
+$('tec').onclick=e=>{const b=e.target.closest('button');if(b)pon(b.dataset.t)};addEventListener('keydown',e=>{if(/^\d$/.test(e.key))pon(e.key);else if(e.key==='Backspace')pon('⌫')});
+$('volver').innerHTML=FLECHA;$('volver').hidden=!dentro;$('volver').onclick=()=>avisa('salir');
+addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data;if(d?.red?.r==='no'){oc=false;c='';ver();$('ms').textContent=d.red.t;mal();di(d.red.t)}else if(d?.comedor)di('Escribe el código que sale en el otro móvil')});ver();avisa('listo');
+}
+</script></body></html>

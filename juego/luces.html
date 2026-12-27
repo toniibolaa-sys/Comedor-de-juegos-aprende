@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Luces</title>
+<meta name="claude:search" content="Juego infantil de memoria con luces y sonidos: se escucha una secuencia de colores y se repite en orden. Cinco niveles, para uno, dos o dos móviles. También: repetir la secuencia.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>:root{--claro:#c9b6f2}</style><link rel="stylesheet" href="comun.css">
+<style>#marca{display:flex;gap:10px;padding:0 12px 6px;justify-content:center;flex-wrap:wrap}#marca b{border-radius:16px;padding:6px 14px;background:var(--q,var(--card));color:#fff;font-size:17px;opacity:.5}#marca .t{opacity:1;box-shadow:0 0 0 4px #fff}#marca .n{color:var(--ink);opacity:1}
+#mesa{flex:1;display:grid;place-items:center;padding:10px}#cons{width:min(92vw,64vh,520px);aspect-ratio:1;border-radius:22%;background:linear-gradient(150deg,#8a5ee0,#5b32a8);box-shadow:0 12px 0 #3f2080,0 18px 26px #0004;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:min(4.600vw,3.600vh,24px);padding:8%;align-content:center;touch-action:none}#cons.seis{grid-template-columns:repeat(3,minmax(0,1fr));aspect-ratio:1.4;width:min(94vw,86vh,620px)}
+#cons button{border-radius:50%;min-height:0;padding:0;aspect-ratio:1;background:radial-gradient(circle at 36% 28%,#fff8,#0000 34%),var(--q);box-shadow:0 0 0 7px #f4f1e8,inset 0 -10px 14px #0004;filter:brightness(.72) saturate(.9);transition:filter .08s}#cons button.on{filter:brightness(1.35) saturate(1.25);box-shadow:0 0 0 7px #fff,0 0 44px 12px var(--q)}
+@media(orientation:landscape) and (max-height:540px){#cons{width:62vh;padding:5vh}#cons.seis{width:84vh;padding:5vh 6vh}#mesa{padding:0 0 14px}}
+</style></head><body>
+<section id="juego" hidden><div class="barra"><button class="redondo" id="atras" aria-label="Dejar la partida"></button><p id="txt" role="status"></p></div><div id="marca"></div><div id="mesa"><div id="cons"></div></div></section>
+<script src="comun.js"></script>
+<script>
+{
+const C=[['rojo','#e8344e',523],['amarillo','#f2b81e',659],['verde','#3fae58',784],['azul','#2f8fe0',988],['rosa','#f06fae',880],['naranja','#f5832a',587]],NC=[3,4,4,6,6],META=[4,5,7,8,10],VEL=[760,640,520,480,400];
+let S=[],at=0,fase='',turno=0,tok=0,luzT=[];const bs=()=>[...$('cons').children];
+const luz=(i,ms=300)=>{const b=bs()[i];if(!b)return;b.classList.add('on');nota(C[i][2],ms/1000+.12,.22);clearTimeout(luzT[i]);luzT[i]=setTimeout(()=>b.classList.remove('on'),ms)};
+const quien=()=>RED?(ajeno(turno)?'el otro móvil':'tú'):turno?'azul':'rojo';
+const ver=()=>{$('marca').innerHTML=jug>1?[0,1].map(i=>`<b class="${i===turno?'t':''}" style="--q:var(--${i?'azul':'rojo'})">${RED?(i===yo()?'Tú':'El otro'):i?'Azul':'Rojo'}</b>`).join('')+`<b class="n">Luces: ${S.length}</b>`:`<b class="n">${S.length} de ${META[niv]}</b>`};
+function muestra(){fase='mira';at=0;ver();$('txt').textContent=jug>1?`Mira bien. Después le toca a ${quien()}`:'Mira y escucha';const my=tok,v=VEL[niv];S.forEach((k,i)=>setTimeout(()=>my===tok&&luz(k,v*.6),800+i*v));setTimeout(()=>{if(my!==tok)return;fase='toca';$('txt').textContent=RED?(ajeno(turno)?'Le toca al otro móvil':'Te toca'):jug>1?`Le toca a ${quien()}`:'Ahora tú'},900+S.length*v)}
+function sigue(){S.push(rnd(NC[niv]));muestra()}
+function toca(i){if(fase!=='toca')return;luz(i,260);const my=tok;if(i===S[at]){at++;if(at<S.length)return;fase='';if(jug<2&&S.length>=META[niv]){setTimeout(()=>my===tok&&final('¡Qué memoria!',`<p>Has repetido ${S.length} luces seguidas.</p>`),700);return}if(jug>1)turno=1-turno;setTimeout(()=>{if(my===tok){bien();sigue()}},900);return}
+ fase='';mal();luz(S[at],900);setTimeout(()=>{if(my!==tok)return;const n=S.length;if(RED){perdio=!ajeno(turno);final(perdio?'Ha ganado el otro. ¡Revancha!':'¡Has ganado!',`<p>La secuencia llegó a ${n} luces.</p>`)}else if(jug>1)final(`¡Gana el ${turno?'rojo':'azul'}!`,`<p>La secuencia llegó a ${n} luces.</p>`);else{perdio=true;final(n>1?`Has llegado a ${n-1}. ¡Otra!`:'¡Casi! Otra vez')}},1300)}
+$('cons').onpointerdown=e=>{const b=e.target.closest('button');if(!b||fase!=='toca'||ajeno(turno))return;e.preventDefault();const i=+b.dataset.i;manda({i});toca(i)};$('cons').onclick=e=>{const b=e.target.closest('button');if(e.detail===0&&b&&fase==='toca'&&!ajeno(turno)){manda({i:+b.dataset.i});toca(+b.dataset.i)}};
+window.resp=()=>fase==='toca'&&!ajeno(turno)?S[at]:-1;
+function jugar(){tok++;S=[];turno=0;const n=NC[niv];$('cons').className=n>4?'seis':'';$('cons').innerHTML=C.slice(0,n).map((c,i)=>`<button data-i="${i}" style="--q:${c[1]};${n===3&&i===2?'grid-column:1/-1;width:47%;margin:auto':''}" aria-label="${c[0]}"></button>`).join('');sigue()}
+$('atras').innerHTML=FLECHA;$('atras').onclick=()=>{tok++;inicio()};
+arranca({titulo:'Luces',saludo:'Mira las luces y repite.',dos:1,niveles:[1,2,3,4,5],aria:i=>`${NC[i]} colores, hasta ${META[i]} luces seguidas`,porEdad:e=>e<4?0:e<5?1:2,jugar,red:m=>{const f=()=>{if(!RED)return;if(fase==='toca'&&ajeno(turno))toca(m.i);else if(fase!=='')setTimeout(f,80);else setTimeout(f,80)};f()},
+dibujo:svg(`<rect x="12" y="18" width="176" height="176" rx="42" fill="#3f2080"/><rect x="12" y="8" width="176" height="176" rx="42" fill="#7547cf"/>${[[60,56],[140,56],[60,136],[140,136]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="35" fill="#f4f1e8"/><circle cx="${x}" cy="${y}" r="30" fill="${C[i][1]}"/><path d="M${x-18} ${y-10}q6-12 18-12" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>`).join('')}`,'0 0 200 200')});
+}
+</script></body></html>

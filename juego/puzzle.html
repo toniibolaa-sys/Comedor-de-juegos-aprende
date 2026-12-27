@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Mi foto puzzle</title>
+<meta name="claude:search" content="Juego infantil de puzzle en español: se hace una foto con la cámara, o se elige una imagen, y se convierte en un rompecabezas de 4 a 36 piezas en cinco niveles, también con retos como buscar algo rojo para arrastrar con el dedo. Fondo amarillo, una cámara sonriente, sonidos y confeti al terminar. También: jigsaw puzzle para niños.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcf3f,#20365c);--ink:light-dark(#2b1a52,#fff3cf);--panel:light-dark(#fff,#162743);--red:#d9234a;--teal:light-dark(#0f7f90,#59d3df);--on:light-dark(#fff,#1d1138)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.4 Andika,"Trebuchet MS",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,9vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,7vw,38px);line-height:1.05;font-weight:800}
+[hidden]{display:none!important}
+button,.btn{font:inherit;color:var(--ink);background:var(--panel);border:0;border-radius:18px;min-height:48px;padding:8px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+.main{background:var(--red);color:#fff;font-size:23px;font-weight:800;min-height:68px;border-radius:24px;box-shadow:0 6px 0 #93122f}
+.main:active{transform:translateY(4px);box-shadow:0 2px 0 #93122f}
+button:focus-visible,.btn:focus-within,canvas:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#home{min-height:100%;max-width:1000px;margin:auto;padding:20px 20px 28px;display:grid;gap:18px;align-content:center;justify-items:center;text-align:center}
+#cam{width:min(100%,400px);max-height:25vh}
+#blink{animation:blink 4s infinite;transform-origin:200px 88px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.go{display:grid;gap:14px;width:min(100%,420px)}
+#toys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(100%,420px)}
+#toys button{padding:6px;flex-direction:column;gap:2px;font-size:15px}#toys img{width:100%;border-radius:13px;display:block}
+#msg{color:var(--ink);background:var(--panel);border-radius:14px;padding:8px 16px}
+#reto{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:24px;padding:12px;text-align:left}
+#reto>button{padding:0;border-radius:18px;background:light-dark(#dcf1fb,#dcf1fb);flex:none;width:76px;height:76px}#reto svg{width:58px;height:58px}
+#reto>div{flex:1;display:grid;gap:6px}#reto p{font-size:19px;line-height:1.15;font-weight:700}#reto .row{justify-content:flex-start;gap:8px;flex-wrap:nowrap}
+#reto .btn,#reto .row button{min-height:44px;padding:4px 16px;border-radius:22px;background:var(--teal);color:var(--on);font-weight:700}#reto .row button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--teal)}
+#logro{grid-column:1/-1;font-size:15px}
+.small{font-size:15px}
+@media(min-width:760px){#home{grid-template-columns:1.1fr 1fr;column-gap:40px}#cam{grid-row:1/span 6;width:100%;max-height:70vh}}
+</style>
+<style>#fuera{position:fixed;left:12px;top:12px;width:52px;height:52px;padding:0;border-radius:50%;z-index:3}#fuera svg{width:28px}</style>
+<main id="home"><button id="fuera" hidden aria-label="Volver al menú de juegos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7"/></svg></button>
+<svg id="cam" viewBox="0 0 400 300" role="img" aria-label="Una cámara sonriente que saca una foto hecha puzzle">
+<defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#25b3c4"/><stop offset="1" stop-color="#0f8193"/></linearGradient><linearGradient id="g2" x2="0" y2="1"><stop stop-color="#7fdcff"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient></defs>
+<ellipse cx="200" cy="284" rx="170" ry="13" fill="#2b1a52" opacity=".18"/>
+<rect x="66" y="22" width="62" height="34" rx="12" fill="#d9234a"/><rect x="66" y="22" width="62" height="12" rx="6" fill="#ff6a86"/>
+<path d="M146 48q6-32 32-32h44q26 0 32 32z" fill="#0b6675"/>
+<rect x="34" y="42" width="332" height="168" rx="38" fill="url(#g1)"/><path d="M34 132h332v40a38 38 0 0 1-38 38H72a38 38 0 0 1-38-38z" fill="#fff6d6"/><path d="M34 172a38 38 0 0 0 38 38h256a38 38 0 0 0 38-38v14a38 38 0 0 1-38 38H72a38 38 0 0 1-38-38z" fill="#e3c98a"/>
+<path d="M62 62q8-9 24-9h70" stroke="#a5f0f7" stroke-width="7" stroke-linecap="round" fill="none"/>
+<circle cx="200" cy="122" r="72" fill="#2b1a52"/><circle cx="200" cy="118" r="62" fill="#fff"/>
+<g id="blink"><circle cx="177" cy="108" r="17" fill="#2b1a52"/><circle cx="223" cy="108" r="17" fill="#2b1a52"/><circle cx="183" cy="101" r="6" fill="#fff"/><circle cx="229" cy="101" r="6" fill="#fff"/></g>
+<path d="M174 136q26 30 52 0z" fill="#d9234a" stroke="#2b1a52" stroke-width="5" stroke-linejoin="round"/><circle cx="153" cy="131" r="8" fill="#ffb3c0"/><circle cx="247" cy="131" r="8" fill="#ffb3c0"/>
+<circle cx="324" cy="80" r="14" fill="#ffd23f"/><circle cx="320" cy="76" r="5" fill="#fff"/>
+<rect x="112" y="202" width="176" height="10" rx="5" fill="#2b1a52"/>
+<g stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M126 208h74v24c12-9 22 0 22 9s-10 18-22 9v26h-74z" fill="url(#g2)"/>
+<g transform="rotate(9 250 246) translate(16 5)"><path d="M200 208h70v68h-70v-26c12 9 22 0 22-9s-10-18-22-9z" fill="#8fd16a"/><circle cx="246" cy="232" r="10" fill="#ffd23f" stroke="none"/></g></g>
+<path d="M130 272v-14q18-18 34-4t32 4v14z" fill="#8fd16a"/>
+</svg>
+<h1>Tu foto se convierte en un puzzle</h1>
+<div class="go">
+<div id="reto"><button id="rdi" aria-label="Escuchar el reto"></button><div><p id="rt"></p><div class="row"><label class="btn" id="rfoto">¡Lo busco!<input type="file" id="fret" accept="image/*" capture="environment"></label><button id="rotro">Otro</button></div></div></div>
+<p id="logro" hidden></p>
+<label class="btn main" id="shoot"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M4 6h6l3-5h8l3 5h6a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#fff"/><circle cx="17" cy="16" r="7" fill="#d9234a"/></svg>Hacer una foto<input type="file" id="fcam" accept="image/*" capture="environment"></label>
+<label class="btn">Elegir una foto guardada<input type="file" id="fgal" accept="image/*"></label>
+</div>
+<p id="msg" role="status" hidden></p>
+<p>O juega con un dibujo</p>
+<div id="toys"></div>
+<p class="small">Las fotos no salen de este dispositivo.</p>
+</main>
+
+<style>
+#live,#setup{position:fixed;inset:0;background:var(--bg);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:auto;text-align:center}
+#video,#crop{width:min(100%,60vh,520px);aspect-ratio:1;object-fit:cover;border-radius:24px;border:8px solid #fff;background:#2b1a52;flex:none}
+@media(orientation:landscape) and (max-height:540px){#setup{gap:8px;padding:8px}#setup h2{font-size:22px}#panTip{display:none}#crop{width:36vh;border-width:5px}#levels button{padding:5px}#setup .main{min-height:50px}}
+#video{transform:scaleX(-1)}#crop{touch-action:none;cursor:grab}
+#levels small{font-size:13px;line-height:1.1}#levels .est{position:absolute;right:-4px;top:-9px;width:26px}#levels button{position:relative}#levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;width:min(100%,420px)}
+#levels button{flex-direction:column;gap:4px;font-weight:800;font-size:20px;padding:10px 4px}
+#levels button[aria-pressed=true]{background:var(--teal);color:var(--on)}
+#levels i{display:grid;gap:2px;width:34px;height:34px}#levels b{background:currentColor;border-radius:2px}
+</style>
+<section id="live" hidden><h2>¡Sonríe!</h2><video id="video" autoplay playsinline muted></video><div class="row"><button id="liveNo">Volver</button><button id="snap" class="main">Hacer la foto</button></div></section>
+<section id="setup" hidden><h2>Elige el nivel</h2><canvas id="crop" width="800" height="800" aria-label="Tu imagen. Arrástrala para centrarla"></canvas><p id="panTip" class="small">Arrastra la foto para centrarla</p><div id="levels"></div><div class="row"><button id="setupNo">Volver</button><button id="play" class="main">¡A jugar!</button></div></section>
+
+<style>
+#game{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#bar{display:flex;gap:8px;padding:10px 12px;align-items:center}#bar p{flex:1;text-align:center;font-weight:800;font-size:19px}#bar button{padding:8px 14px}
+#stage{position:relative;flex:1;overflow:hidden;touch-action:none}
+#board{position:absolute;border-radius:10px;box-shadow:0 0 0 8px #fff,0 8px 0 8px #0000002e}
+.pc{position:absolute;left:0;top:0;cursor:grab;touch-action:none;transform-origin:50% 50%;transition:transform .28s cubic-bezier(.3,1.4,.6,1)}
+.pc.drag{transition:none;cursor:grabbing}
+#win{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:8px}
+#conf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+</style>
+<section id="game" hidden><div id="bar"><button id="quit">Salir</button><p id="count" role="status"></p><button id="hint">Pista</button><button id="mute" aria-pressed="false">Sonido</button></div>
+<div id="stage"><canvas id="board"></canvas><div id="win" hidden><h2>¡Lo has conseguido!</h2><div class="row"><button id="more" class="main">Siguiente nivel</button><button id="again">Otra vez</button><button id="fresh">Nueva foto</button></div></div><canvas id="conf"></canvas></div></section>
+
+<script>
+{
+const dentro=location.hash==='#menu'&&parent!==window,avisa=(m,t,n)=>{if(dentro)parent.postMessage({puzzle:m,t,n},'*')},EST=[];
+const $=i=>document.getElementById(i),S=800,KEY='foto-puzzle-1';
+const src=document.createElement('canvas');src.width=src.height=S;
+let photo,pan=.5,n=3,E=null,done=[],pcs=[],B={},hinting=0,muted=false,won=false,stream,fromToy=false;
+const show=id=>{for(const s of['home','live','setup','game'])$(s).hidden=s!==id;avisa(id==='game'?'game':'home')};
+const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+
+// ---- dibujos propios
+const wrap=s=>`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 400 400">${s}</svg>`;
+const stars=[[40,60],[110,30],[180,70],[340,40],[370,120],[60,170],[350,230],[30,280],[120,250]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${3+i%3}" fill="#fff3b0"/>`).join('');
+const toys={Ballena:wrap(`<rect width="400" height="400" fill="#8fe0ff"/><circle cx="325" cy="70" r="42" fill="#ffd23f"/><g fill="#fff"><ellipse cx="85" cy="70" rx="55" ry="20"/><ellipse cx="65" cy="54" rx="26" ry="20"/><ellipse cx="102" cy="50" rx="30" ry="24"/></g><path d="M0 215q50-28 100 0t100 0 100 0 100 0v185H0z" fill="#2ba6d9"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M165 150V112q-2-26-30-22M165 112q2-26 30-22"/></g><path d="M50 235q0-85 115-85 100 0 135 75 30 0 38-55 26 12 24 40 26-14 40 6-22 52-85 62-30 52-140 52Q50 330 50 235z" fill="#5b4bc4"/><path d="M52 255q50 40 235 25-35 50-110 50-115 0-125-75z" fill="#e9e4ff"/><circle cx="112" cy="222" r="13" fill="#fff"/><circle cx="109" cy="223" r="7" fill="#20123f"/><path d="M72 254q22 18 46 4" stroke="#20123f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M175 265q15 58 62 50-2-40-22-55z" fill="#4537a0"/><path d="M0 335q50-26 100 0t100 0 100 0 100 0v65H0z" fill="#157fb5"/><path d="M300 372l34-18v36zM296 372a26 15 0 1 1-52 0 26 15 0 1 1 52 0" fill="#ff8a3c"/><circle cx="256" cy="369" r="3" fill="#20123f"/><path d="M70 362l-26-13v27zM68 363a20 12 0 1 0 40 0 20 12 0 1 0-40 0" fill="#ffd23f"/>`),
+Cohete:wrap(`<rect width="400" height="400" fill="#3b2a86"/>${stars}<circle cx="72" cy="112" r="38" fill="#ff9b54"/><ellipse cx="72" cy="112" rx="66" ry="12" fill="none" stroke="#ffe08a" stroke-width="8" transform="rotate(-18 72 112)"/><circle cx="325" cy="165" r="26" fill="#58d0c4"/><circle cx="317" cy="158" r="7" fill="#2f9f95"/><path d="M0 345q200-75 400 0v55H0z" fill="#f1a7c4"/><ellipse cx="85" cy="365" rx="28" ry="9" fill="#d97fa3"/><ellipse cx="320" cy="370" rx="34" ry="10" fill="#d97fa3"/><g transform="rotate(12 205 200)"><path d="M170 285q35 95 70 0z" fill="#ff8a1f"/><path d="M186 285q19 55 38 0z" fill="#ffe14d"/><path d="M152 210l-42 62 46 6zM258 210l42 62-46 6z" fill="#d9234a"/><path d="M205 45q70 70 52 240H153Q135 115 205 45z" fill="#fff6e0"/><path d="M205 45q38 38 49 88h-98q11-50 49-88z" fill="#ff4f6d"/><circle cx="205" cy="185" r="35" fill="#1c93a5"/><circle cx="205" cy="185" r="26" fill="#b8f3ff"/><circle cx="196" cy="182" r="5" fill="#20123f"/><circle cx="214" cy="182" r="5" fill="#20123f"/><path d="M195 193q10 10 20 0" stroke="#20123f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M155 252h100v16H154z" fill="#ffd23f"/></g>`),
+Caracol:wrap(`<rect width="400" height="400" fill="#ffe7a3"/><circle cx="70" cy="70" r="36" fill="#ff8f5a"/><path d="M0 230q110-90 220-20t180-30v220H0z" fill="#a6d95b"/><path d="M0 310q200-40 400 0v90H0z" fill="#5fae3f"/><g fill="#d9234a"><path d="M298 208q4-62 50-62t50 62z"/></g><rect x="334" y="205" width="30" height="105" rx="12" fill="#fff"/><g fill="#fff"><circle cx="330" cy="180" r="9"/><circle cx="362" cy="168" r="8"/><circle cx="376" cy="194" r="7"/></g><path d="M52 318q-14-24 12-30 30-2 34-54 4-28 30-22 24 8 14 40-6 26 24 30h120q26 14 24 36z" fill="#ffb14a"/><g stroke="#ffb14a" stroke-width="9" stroke-linecap="round"><path d="M112 218L94 172M132 216l12-46"/></g><circle cx="94" cy="168" r="13" fill="#fff"/><circle cx="145" cy="166" r="13" fill="#fff"/><circle cx="92" cy="168" r="6" fill="#20123f"/><circle cx="142" cy="166" r="6" fill="#20123f"/><path d="M104 244q12 10 24 0" stroke="#20123f" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="215" cy="222" r="78" fill="#7a4fd0"/><path d="M215 222q0-16 16-14 26 6 20 34-10 32-46 24-42-14-32-60 16-46 66-36" stroke="#ffd23f" stroke-width="13" fill="none" stroke-linecap="round"/><g fill="#ff6a9a"><circle cx="40" cy="358" r="11"/><circle cx="56" cy="350" r="11"/><circle cx="54" cy="368" r="11"/></g><circle cx="50" cy="359" r="7" fill="#ffe14d"/><g fill="#fff"><circle cx="290" cy="362" r="10"/><circle cx="306" cy="355" r="10"/><circle cx="303" cy="372" r="10"/></g><circle cx="300" cy="363" r="6" fill="#ffb14a"/>`)};
+const uri=s=>'data:image/svg+xml,'+encodeURIComponent(s);
+$('toys').innerHTML=Object.keys(toys).map(k=>`<button data-k="${k}"><img alt="" src="${uri(toys[k])}">${k}</button>`).join('');
+$('toys').onclick=e=>{const b=e.target.closest('button');if(b)enReto=false;if(b)load(b.dataset.u?b.firstChild.src:uri(toys[b.dataset.k]),true)};
+
+// ---- retos: qué buscar por casa. Para añadir otro, una línea con el texto y su dibujo
+const mancha=c=>`<path d="M30 4C50 8 58 26 50 42C40 60 14 58 8 40C2 20 14 2 30 4" fill="${c}"/>`;
+const RET=[['Busca algo rojo',mancha('#e23b34')],['Busca algo redondo','<circle cx="30" cy="30" r="25" fill="none" stroke="#7a4fd0" stroke-width="8"/>'],['Busca una fruta','<path d="M30 18Q10 8 8 30Q10 56 30 52Q50 56 52 30Q50 8 30 18" fill="#e23b34"/><path d="M30 18Q30 8 36 4" stroke="#8d5a2e" stroke-width="4" fill="none"/><path d="M33 12Q44 2 50 10Q42 18 33 12" fill="#3f9d5a"/>'],['Busca algo azul',mancha('#2477c9')],['Busca algo con ruedas','<path d="M4 38V30l10-4 7-12h20l9 12 7 3v9z" fill="#f08a1d"/><path d="M24 18h15l6 9H19z" fill="#fff"/><circle cx="17" cy="40" r="8" fill="#2b1a52"/><circle cx="44" cy="40" r="8" fill="#2b1a52"/><circle cx="17" cy="40" r="3" fill="#fff"/><circle cx="44" cy="40" r="3" fill="#fff"/>'],['Busca tus zapatos','<path d="M8 16h18l5 12 18 6q8 4 6 12H8z" fill="#d9234a"/><path d="M6 46h51v7H6z" fill="#2b1a52"/><path d="M25 26l8-3M28 32l8-3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'],['Busca algo amarillo',mancha('#f5c21b')],['Haz foto a una sonrisa','<circle cx="30" cy="30" r="26" fill="#ffd23f"/><circle cx="21" cy="24" r="4" fill="#2b1a52"/><circle cx="39" cy="24" r="4" fill="#2b1a52"/><path d="M16 34q14 18 28 0z" fill="#d9234a" stroke="#2b1a52" stroke-width="3" stroke-linejoin="round"/>'],['Busca una planta','<path d="M16 36H44L40 56H20Z" fill="#e0703a"/><path d="M30 36V14M30 30Q12 28 12 12Q30 12 30 30M30 26Q48 24 48 6Q30 8 30 26" fill="#3f9d5a" stroke="#2c7a43" stroke-width="2"/>'],['Busca algo verde',mancha('#3f9d5a')],['Busca un libro','<path d="M4 12Q18 6 30 14Q42 6 56 12V50Q42 44 30 52Q18 44 4 50Z" fill="#2477c9"/><path d="M8 10Q20 6 30 14V48Q20 40 8 45ZM52 10Q40 6 30 14V48Q40 40 52 45Z" fill="#fff"/><path d="M30 14V48" stroke="#2b1a52" stroke-width="2"/>'],['Busca algo muy blandito','<path d="M12 44Q-2 40 6 28Q4 14 20 16Q30 4 42 14Q58 14 54 30Q60 44 46 46Q32 54 12 44" fill="#ff9fc0"/><path d="M18 30q4 4 8 0M34 30q4 4 8 0" stroke="#2b1a52" stroke-width="3" fill="none" stroke-linecap="round"/>']];
+let ri=Math.random()*RET.length|0,enReto=false,RK='foto-retos',hechos=0;
+const reto=()=>{$('rt').textContent=RET[ri][0];$('rdi').innerHTML=`<svg viewBox="0 0 60 60" aria-hidden="true">${RET[ri][1]}</svg>`;$('logro').hidden=!hechos;$('logro').textContent=hechos===1?'1 reto conseguido':`${hechos} retos conseguidos`};
+const lee=()=>{try{hechos=+localStorage.getItem(RK)||0}catch(e){}reto()},di=()=>avisa('di',RET[ri][0]);lee();
+$('rdi').onclick=di;$('rotro').onclick=()=>{ri=(ri+1)%RET.length;reto();di()};
+
+// ---- conseguir la imagen
+function load(url,toy){const im=new Image();
+  im.onload=()=>{const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.max(1,im.naturalWidth*k);c.height=Math.max(1,im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    if(url.startsWith('blob:'))URL.revokeObjectURL(url);setup(c,toy)};
+  im.onerror=()=>{show('home');say('Esa imagen no se puede abrir. Prueba con otra.')};im.src=url}
+function setup(c,toy){photo=c;fromToy=toy;pan=.5;say('');drawCrop();$('panTip').hidden=Math.abs(c.width-c.height)<4;levels();show('setup')}
+for(const id of['fcam','fgal','fret'])$(id).onchange=e=>{const f=e.target.files[0];if(f)enReto=id==='fret';if(f)load(URL.createObjectURL(f));e.target.value=''};
+$('fcam').onclick=$('fret').onclick=async e=>{const deReto=e.currentTarget.id==='fret';
+  if(!matchMedia('(pointer:fine)').matches||!navigator.mediaDevices?.getUserMedia)return; // móvil: cámara del propio teléfono
+  e.preventDefault();say('Permite el uso de la cámara. Si la página se recarga, pulsa otra vez.');
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280}}});enReto=deReto;$('video').srcObject=stream;say('');show('live')}
+  catch(err){say('Aquí no puedo usar la cámara. Elige una foto guardada o abre el juego en el móvil.')}};
+const stop=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null};
+$('liveNo').onclick=()=>{stop();show('home')};
+$('snap').onclick=()=>{const v=$('video');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(v,0,0);stop();tone(900,.08);setup(c)};
+function drawCrop(){const m=Math.min(photo.width,photo.height),x=src.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,S,S);
+  x.drawImage(photo,(photo.width-m)*pan,(photo.height-m)*pan,m,m,0,0,S,S);$('crop').getContext('2d').drawImage(src,0,0)}
+{let from=null;const c=$('crop');
+c.onpointerdown=e=>{from=[e.clientX,e.clientY,pan];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!from)return;const m=Math.min(photo.width,photo.height),wide=photo.width>photo.height,extra=(Math.max(photo.width,photo.height)-m)/m*c.clientWidth;
+  if(extra<1)return;pan=Math.max(0,Math.min(1,from[2]-(wide?e.clientX-from[0]:e.clientY-from[1])/extra));drawCrop()};
+c.onpointerup=c.onpointercancel=()=>from=null}
+function levels(){$('levels').innerHTML=[2,3,4,5,6].map(k=>`<button data-n="${k}" aria-pressed="${k===n}" aria-label="Nivel ${k-1}: ${k*k} piezas${EST.includes(k-2)?', superado':''}">${EST.includes(k-2)?'<svg class="est" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.400 4.800 1.700 7.100L12 17.600 5.700 21.500 7.400 14.400 2 9.600 9 9z" fill="#f5c21b" stroke="#4a2d45" stroke-width="1.800"/></svg>':''}<i style="grid-template-columns:repeat(${k},1fr)">${'<b></b>'.repeat(k*k)}</i>${k-1}<small>${k*k} piezas</small></button>`).join('')}
+$('levels').onclick=e=>{const b=e.target.closest('button');if(b){n=+b.dataset.n;levels();tone(400+n*80,.08)}};
+$('setupNo').onclick=()=>show('home');$('play').onclick=()=>start();
+
+// ---- piezas
+const rnd=()=>Math.random()<.5?-1:1;
+function start(){const cells=[...Array(n*n).keys()];for(let i=cells.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[cells[i],cells[j]]=[cells[j],cells[i]]}
+  E={h:Array.from({length:n*n},rnd),v:Array.from({length:n*n},rnd),order:cells};done=[];won=false;show('game');layout();save()}
+// lado de (x0,y0) a (x1,y1) en sentido horario; s: 1 saliente, -1 entrante, 0 recto
+function side(x,x0,y0,x1,y1,s){const dx=x1-x0,dy=y1-y0,P=(t,o)=>[x0+dx*t+dy*o*s,y0+dy*t-dx*o*s];
+  if(s){x.lineTo(...P(.35,0));x.bezierCurveTo(...P(.42,0),...P(.42,.05),...P(.4,.1));x.bezierCurveTo(...P(.22,.3),...P(.78,.3),...P(.6,.1));x.bezierCurveTo(...P(.58,.05),...P(.58,0),...P(.65,0))}
+  x.lineTo(x1,y1)}
+function path(x,i,X,Y,p){const r=i/n|0,c=i%n;x.beginPath();x.moveTo(X,Y);
+  side(x,X,Y,X+p,Y,r?-E.h[i-n]:0);side(x,X+p,Y,X+p,Y+p,c<n-1?E.v[i]:0);side(x,X+p,Y+p,X,Y+p,r<n-1?E.h[i]:0);side(x,X,Y+p,X,Y,c?-E.v[i-1]:0);x.closePath()}
+function paint(x,i,X,Y,p,shadow){const r=i/n|0,c=i%n;path(x,i,X,Y,p);
+  if(shadow){x.save();x.shadowColor='#0007';x.shadowBlur=p*.07;x.shadowOffsetY=p*.05;x.fillStyle='#fff';x.fill();x.restore()}
+  x.save();x.clip();x.drawImage(src,0,0,S,S,X-c*p,Y-r*p,p*n,p*n);x.lineWidth=p*.05;x.strokeStyle='#ffffff8c';x.stroke();x.restore();
+  x.lineWidth=Math.max(1,p*.012);x.strokeStyle='#2b1a5299';x.stroke()}
+const dpr=()=>Math.min(2,devicePixelRatio||1);
+function layout(){if($('game').hidden||!E)return;const st=$('stage'),W=st.clientWidth,H=st.clientHeight,land=W>H*1.05,d=dpr();
+  if(W<50||H<50)return;
+  const s=Math.floor(land?Math.min(H-34,W*.56):Math.min(W-32,H*.6));B={s,p:s/n,x:land?18:(W-s)/2,y:land?(H-s)/2-4:10,d};
+  const b=$('board');b.width=b.height=s*d;b.style.cssText=`left:${B.x}px;top:${B.y}px;width:${s}px;height:${s}px`;
+  const T=land?{x:B.x+s+18,y:4,w:W-B.x-s-24,h:H-8}:{x:6,y:B.y+s+20,w:W-12,h:H-B.y-s-24};
+  $('win').style.cssText=`left:${T.x}px;top:${T.y}px;width:${T.w}px;height:${T.h}px`;
+  let best=0,cols=1;for(let k=1;k<=n*n;k++){const z=Math.min(T.w/k,T.h/Math.ceil(n*n/k));if(z>best){best=z;cols=k}}
+  const rows=Math.ceil(n*n/cols),p=B.p,q=p*1.6,k=Math.min(1,best/(p*1.42));
+  pcs.forEach(o=>o.el.remove());pcs=[];
+  E.order.forEach((i,at)=>{if(done.includes(i))return;const el=document.createElement('canvas');el.className='pc';el.width=el.height=q*d;el.style.width=el.style.height=q+'px';
+    const x=el.getContext('2d');x.scale(d,d);paint(x,i,p*.3,p*.3,p,true);el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Pieza. Muévela con las flechas y suéltala con Intro');
+    const o={i,el,k,hx:T.x+(at%cols+.5)*T.w/cols-q/2,hy:T.y+((at/cols|0)+.5)*T.h/rows-q/2,q};home(o);bind(o);st.insertBefore(el,$('win'));pcs.push(o)});
+  drawBoard();$('win').hidden=!won;count()}
+const put=(o,x,y,k)=>{o.x=x;o.y=y;o.el.style.transform=`translate(${x}px,${y}px) scale(${k})`};
+const home=o=>{o.up=false;o.el.classList.remove('drag');o.el.style.zIndex=1;put(o,o.hx,o.hy,o.k)};
+function drawBoard(){const x=$('board').getContext('2d'),{s,p,d}=B;x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;x.fillStyle='#fffaf0';x.fillRect(0,0,s,s);
+  x.globalAlpha=hinting?1:.2;x.drawImage(src,0,0,s,s);x.globalAlpha=1;
+  if(won){x.drawImage(src,0,0,s,s);return}
+  if(!hinting)for(let i=0;i<n*n;i++){path(x,i,i%n*p,(i/n|0)*p,p);x.lineWidth=1;x.strokeStyle='#2b1a5240';x.stroke()}
+  for(const i of done)paint(x,i,i%n*p,(i/n|0)*p,p)}
+const count=()=>$('count').textContent=won?'¡Bravo!':`${done.length} de ${n*n}`;
+function lift(o){pcs.forEach(q=>q.el.style.zIndex=q===o?99:1);o.el.classList.add('drag');o.up=true}
+function drop(o){const p=B.p,tx=B.x+o.i%n*p-p*.3,ty=B.y+(o.i/n|0)*p-p*.3;
+  if(Math.hypot(o.x-tx,o.y-ty)<p*.45){done.push(o.i);pcs=pcs.filter(q=>q!==o);o.el.remove();drawBoard();
+    if(done.length===n*n)win();else{tone(520,.09);tone(780,.14,.08)}count();save()}
+  else{tone(220,.1);home(o)}}
+function bind(o){const el=o.el;let g=null;
+  el.onpointerdown=e=>{if(g||e.button>0)return;e.preventDefault();audio();el.setPointerCapture(e.pointerId);const r=$('stage').getBoundingClientRect(),up=e.pointerType==='touch'?B.p*.25:0;
+    g={id:e.pointerId,l:r.left,t:r.top,up};lift(o);el.onpointermove(e)};
+  el.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;put(o,e.clientX-g.l-o.q/2,e.clientY-g.t-o.q/2-g.up,1)};
+  el.onpointerup=e=>{if(g&&e.pointerId===g.id){g=null;drop(o)}};
+  el.onpointercancel=()=>{if(g){g=null;home(o)}};
+  el.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(m){e.preventDefault();if(!o.up)lift(o);put(o,o.x+m[0]*B.p/4,o.y+m[1]*B.p/4,1)}else if((e.key==='Enter'||e.key===' ')&&o.up){e.preventDefault();drop(o);pcs[0]&&!el.isConnected&&pcs[0].el.focus()}}}
+
+// ---- final
+function win(){won=true;const rt=enReto;enReto=false;avisa(rt?'reto':'win','',n-2);if(!EST.includes(n-2))EST.push(n-2);$('win').firstElementChild.textContent=rt?'¡Reto conseguido!':'¡Lo has conseguido!';if(rt){hechos++;try{localStorage.setItem(RK,hechos)}catch(e){}ri=(ri+1)%RET.length;reto()}drawBoard();$('win').hidden=false;$('more').hidden=n>=6;[523,659,784,1047].forEach((f,i)=>tone(f,.22,i*.13));confetti()}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('conf'),W=c.width=c.clientWidth,H=c.height=c.clientHeight,x=c.getContext('2d'),t0=performance.now(),C=['#d9234a','#25b3c4','#fff','#7a4fd0','#8fd16a'];
+  const a=Array.from({length:110},(_,i)=>({x:Math.random()*W,y:-Math.random()*H*.8,v:150+Math.random()*200,w:7+Math.random()*9,s:Math.random()*6,c:C[i%5]}));
+  const f=t=>{const s=(t-t0)/1000;x.clearRect(0,0,W,H);if(s>4.5||!won)return;for(const o of a){x.save();x.translate(o.x+Math.sin(s*2+o.s)*18,o.y+o.v*s);x.rotate(s*3+o.s);x.fillStyle=o.c;x.fillRect(-o.w/2,-o.w/4,o.w,o.w/2);x.restore()}requestAnimationFrame(f)};requestAnimationFrame(f)}
+$('again').onclick=()=>start();$('more').onclick=()=>{n=Math.min(6,n+1);start()};
+const leave=()=>{won=false;E=null;forget();show('home')};$('fresh').onclick=$('quit').onclick=leave;
+$('hint').onclick=()=>{if(won)return;clearTimeout(hinting);hinting=setTimeout(()=>{hinting=0;if(E)drawBoard()},2000);drawBoard()};
+
+// ---- sonido
+let ac;function audio(){try{ac??=new(window.AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){}return ac}
+function tone(f,len,at=0){if(muted||!audio())return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Sin sonido':'Sonido';$('mute').setAttribute('aria-pressed',muted);if(!muted)tone(600,.1)};
+
+// ---- partida a medias: solo en este dispositivo, se borra al terminar o salir
+function save(){try{if(won)return forget();if(!done.length)localStorage.setItem(KEY+'-img',src.toDataURL('image/jpeg',.82));localStorage.setItem(KEY,JSON.stringify({n,E,done}))}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-img')}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem(KEY)),u=localStorage.getItem(KEY+'-img');
+  if(s&&u){const im=new Image();im.onload=()=>{if(!$('home').hidden){src.getContext('2d').drawImage(im,0,0,S,S);({n,E,done}=s);show('game');layout()}};im.src=u}}catch(e){}
+// ---- dentro del comedor: botón de volver, dificultad según la edad y el dibujo del caballete como puzzle
+if(dentro){$('fuera').hidden=false;$('fuera').onclick=()=>avisa('salir');
+  addEventListener('message',e=>{const d=e.data;if(e.source!==parent||!d?.comedor)return;if(/^p\d{1,15}$/.test(d.id)){RK='foto-retos-'+d.id;lee()}if($('game').hidden)di();if(Array.isArray(d.est))EST.splice(0,9,...d.est.filter(x=>Number.isInteger(x)&&x>=0&&x<5));if(!E&&[2,3,4,5].includes(d.n))n=EST.length?Math.min(6,Math.max(...EST)+3):d.n;
+    if(typeof d.arte==='string'&&/^data:image\/(jpeg|png);base64,[\w+/=]+$/.test(d.arte)&&!$('mio')){const b=document.createElement('button'),i=new Image();b.id='mio';i.alt='';i.src=d.arte;i.style.cssText='aspect-ratio:1;object-fit:cover';b.append(i,'Tu dibujo');b.dataset.u=1;$('toys').prepend(b);$('toys').style.gridTemplateColumns='repeat(4,minmax(0,1fr))'}});
+  avisa('listo')}
+const ro=new ResizeObserver(()=>layout());ro.observe($('stage'));
+}
+</script></body></html>

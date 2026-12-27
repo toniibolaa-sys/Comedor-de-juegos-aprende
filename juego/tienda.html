@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>La tienda de Bubbly</title>
+<meta name="claude:search" content="Juego infantil en español para aprender a pagar con euros: se elige algo de la tienda y se ponen monedas en el plato hasta llegar al precio. Cinco niveles, de contar monedas de un euro a devolver el cambio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>:root{--claro:#ffbe5c}</style><link rel="stylesheet" href="comun.css">
+<style>
+#tienda{flex:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;max-width:760px;width:100%;margin:auto}
+#toldo{height:26px;background:repeating-linear-gradient(90deg,#d9234a 0 34px,#fff 34px 68px);border-radius:0 0 14px 14px;margin:0 6px}
+#sala{display:flex;align-items:flex-end;gap:4px;padding:0 10px}#sala>img{width:30%;max-width:150px;max-height:26vh;object-fit:contain;object-position:bottom;flex:none}
+#balda{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px 0;align-self:center}
+.prod{position:relative;padding:8px 8px 10px;border-radius:18px;background:#fff;color:#2b1a52;display:grid;justify-items:center;gap:4px}.prod svg{width:min(18vw,78px,11vh);height:auto}
+.prod b{background:#ffe27a;border-radius:12px;padding:0 12px;font-size:21px}.prod .bill svg{width:min(24vw,110px)}.prod.sel{box-shadow:0 0 0 6px var(--rojo)}.prod.no{opacity:.3}
+#mostrador{background:#c98f55;border-top:9px solid #e3b27a;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+#plato{min-height:104px;border-radius:52px;background:#fff;box-shadow:inset 0 0 0 7px #dbe6f0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;padding:12px 18px;color:#2b1a52}
+.mon{padding:0;background:none;min-height:0;border-radius:50%}.mon svg{width:58px;height:58px}.mon.bil svg{width:92px;height:52px}#plato .mon svg{width:46px;height:46px}#plato .mon.bil svg{width:74px;height:42px}
+#caja{display:grid;gap:8px;justify-items:center;color:#2b1a52;min-width:104px}#tot{font-size:30px;font-weight:700;line-height:1}
+#pagar{padding:8px 16px;font-size:20px;min-height:54px}#pagar:disabled{opacity:.45}
+#bolsa{background:#7a3f1d;padding:12px;display:flex;gap:18px;align-items:center;justify-content:center;min-height:88px}#bolsa .mon svg{width:66px;height:66px}#bolsa .mon.bil svg{width:108px;height:62px}#bolsa .mon:active{transform:scale(1.12)}
+.compra{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:var(--card);border-radius:24px;padding:14px 18px}.compra svg{width:56px}
+@media(orientation:landscape) and (max-height:540px){#tienda{max-width:none;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr)}#toldo{grid-column:1/-1;height:12px}#sala{grid-row:2/span 2}#mostrador{grid-column:2}#bolsa{grid-column:2;min-height:70px;padding:6px}#balda{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px 0}.prod svg{width:min(9vw,15vh)}.prod{padding:4px}.prod b{font-size:17px}#plato{min-height:80px}#bolsa .mon svg{width:54px;height:54px}#bolsa .mon.bil svg{width:90px;height:52px}}
+</style></head><body>
+<section id="juego" hidden><div class="barra"><button class="redondo" id="atras" aria-label="Salir de la tienda"></button><p id="txt" role="status"></p><button class="redondo" id="rep" aria-label="Escuchar otra vez"></button></div>
+<p id="rival" hidden style="text-align:center;font-weight:700"></p><div id="tienda"><div id="toldo"></div><div id="sala"><img id="quien" alt=""><div id="balda"></div></div><div id="mostrador"><div id="plato" aria-label="Plato de las monedas"></div><div id="caja"><span id="tot"></span><button class="main" id="pagar">Pagar</button></div></div><div id="bolsa" role="group" aria-label="Tu monedero"></div></div></section>
+<script src="comun.js"></script>
+<script>
+{
+const T=['Monedas de 1 €','Monedas de 1 y 2 €','Hasta 10 €, con billete de 5','Comprar dos cosas y sumar','Dar el cambio'],VAL=[[1],[1,2],[1,2,5],[1,2,5],[1,2,5]],R=5;
+const TX='text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" fill="#2b1a52"';
+const mon=v=>v>2?svg(`<rect x="2" y="2" width="96" height="56" rx="5" fill="${v===5?'#b9cfc0':'#f3b8a8'}" stroke="#6f8f7c" stroke-width="3"/><path d="M60 50V26q0-12 11-12t11 12v24" fill="none" stroke="#6f8f7c" stroke-width="5"/><text x="30" y="42" font-size="34" ${TX}>${v}</text>`,'0 0 100 60'):svg(v===1?`<circle cx="30" cy="30" r="28" fill="#e0b13a"/><circle cx="30" cy="30" r="20" fill="#dfe4ea"/><circle cx="30" cy="30" r="28" fill="none" stroke="#a97c13" stroke-width="2"/><text x="30" y="41" font-size="30" ${TX}>1</text>`:`<circle cx="30" cy="30" r="29" fill="#cfd6de"/><circle cx="30" cy="30" r="21" fill="#f0c447"/><circle cx="30" cy="30" r="29" fill="none" stroke="#8c97a8" stroke-width="2"/><text x="30" y="41" font-size="30" ${TX}>2</text>`);
+const PRO=['manzana','platano','queso','leche','pan','zanahoria','helado','pelota','libro','flor','paraguas','seta'],eu=n=>n===1?'1 euro':n+' euros';
+let ronda,cesta,sel,prods,meta,plato,lock,tok=0,said='',corto='',billete;
+const cap=t=>t[0].toUpperCase()+t.slice(1),pide=(t,v=t)=>{$('txt').textContent=corto=t;said=v;di(v)};
+const cara=k=>{const s=CFG.per?.[k];$('quien').hidden=!s;if(s)$('quien').src='data:image/svg+xml,'+encodeURIComponent(s)};
+const suma=()=>plato.reduce((a,b)=>a+b,0);
+function pinta1(){$('plato').innerHTML=plato.map((v,i)=>`<button class="mon ${v===5?'bil':''}" data-i="${i}" aria-label="Quitar ${eu(v)}">${mon(v)}</button>`).join('');$('tot').textContent=suma()+' €';$('pagar').disabled=!meta||!plato.length}
+function balda(){$('balda').innerHTML=prods.map((p,i)=>`<button class="prod ${sel.includes(p)?'sel':meta?'no':''}" data-p="${i}" aria-label="${p.n}, ${eu(p.e)}">${p.h}<b>${p.e} €</b></button>`).join('')+(billete?`<div class="prod" aria-label="Paga con ${eu(billete)}"><span class="bill">${mon(billete)}</span><b>Paga</b></div>`:'')}
+function rondaN(){lock=false;sel=[];meta=0;plato=[];billete=0;const max=[5,7,10,5,9][niv],min=[1,2,3,1,1][niv],pr=mix(Array.from({length:max-min+1},(_,i)=>min+i)),n=niv===4?1:4;prods=mix(PRO).slice(0,n).map((k,i)=>({k,n:DIB[k][0],h:svg(DIB[k][1]),e:pr[i]}));
+ if(niv===4){const p=prods[0];billete=p.e<5?5:10;if(p.e===5)p.e=6;meta=billete-p.e;sel=[p];cara('oso');$('pagar').textContent='Devolver';pide(`Cuesta ${p.e} € y el oso paga con ${billete} €. ¿Cuánto le devuelves?`,`El oso compra ${p.n}. Cuesta ${eu(p.e)} y paga con un billete de ${billete}. ¿Cuánto le devuelves?`)}
+ else{cara('bubbly');$('pagar').textContent='Pagar';pide(niv===3?'Elige dos cosas':'¿Qué quieres comprar?')}
+ balda();pinta1()}
+$('balda').onclick=e=>{const b=e.target.closest('.prod');if(!b||lock||niv===4)return;const p=prods[b.dataset.p],N=niv===3?2:1;if(sel.includes(p)){di(`${p.n}, ${eu(p.e)}`);return}if(sel.length>=N){sel=[];meta=0;plato=[]}sel.push(p);nota(500,.1);
+ if(sel.length===N){meta=sel.reduce((a,x)=>a+x.e,0);N>1?pide(`${sel[0].e} € más ${sel[1].e} €. ¿Cuánto es en total?`,`${cap(sel[0].n)}, ${eu(sel[0].e)}. Y ${sel[1].n}, ${eu(sel[1].e)}. ¿Cuánto es en total?`):pide(`${cap(p.n)} cuesta ${p.e} €. Pon las monedas`,`${cap(p.n)} cuesta ${eu(p.e)}. Pon las monedas en el plato`)}else pide('Elige otra cosa',`${cap(p.n)}, ${eu(p.e)}. Elige otra cosa`);balda();pinta1()};
+$('bolsa').onclick=e=>{const b=e.target.closest('.mon');if(!b||lock)return;if(!meta){mal();di(said);return}if(plato.length>=10){mal();return}plato.push(+b.dataset.v);nota(900+plato.length*30,.12);pinta1();di(String(suma()))};
+$('plato').onclick=e=>{const b=e.target.closest('.mon');if(!b||lock)return;plato.splice(+b.dataset.i,1);nota(300,.1);pinta1();if(plato.length)di(String(suma()))};
+$('pagar').onclick=()=>{if(lock||!meta)return;const s=suma();if(s!==meta){mal();$('plato').classList.remove('mal');void $('plato').offsetWidth;$('plato').classList.add('mal');const q=s>meta?'Hay de más. Quita alguna moneda':'Todavía faltan monedas';$('txt').textContent=q;di(q);const my=tok,r=ronda;setTimeout(()=>{if(my===tok&&r===ronda&&$('txt').textContent===q)$('txt').textContent=corto},2600);return}
+ lock=true;bien();cesta.push(...sel);ronda++;if(RED)manda({r:ronda});cara(niv===4?'osof':'bubblyf');const t=niv===4?`¡Gracias! ${billete} menos ${sel[0].e} son ${meta}`:`¡Gracias! ${meta===1?'Un euro justo':meta+' euros justos'}`;$('txt').textContent=t;di(t);const my=tok;setTimeout(()=>{if(my!==tok)return;if(RED&&ronda>=R){final(suyo>=R?'¡Empate!':'¡Has ganado!',`<p>5 compras a ${suyo}</p>`);return}ronda>=R?final(niv===4?'¡Qué buen tendero!':'¡Compra hecha!',`<div class="compra">${cesta.map(p=>p.h).join('')}</div>`):rondaN()},2300)};
+let suyo=0;function red(m){suyo=m.r;$('rival').textContent=`El otro: ${suyo} de ${R}`;nota(300,.1);if(suyo>=R&&ronda<R){tok++;perdio=true;final('El otro ha acabado antes. ¡Revancha!',`<p>${ronda} compras a ${R}</p>`)}}
+function jugar(){tok++;suyo=0;$('rival').hidden=!RED;$('rival').textContent=`El otro: 0 de ${R}`;ronda=0;cesta=[];$('bolsa').innerHTML=VAL[niv].map(v=>`<button class="mon ${v===5?'bil':''}" data-v="${v}" aria-label="Poner ${eu(v)}">${mon(v)}</button>`).join('');rondaN()}
+$('atras').innerHTML=FLECHA;$('rep').innerHTML=ALTAVOZ;$('rep').onclick=()=>di(said);$('atras').onclick=()=>{tok++;inicio()};
+const g=(k,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s/60})">${DIB[k][1]}</g>`;
+arranca({titulo:'La tienda de Bubbly',saludo:'¡Bienvenido a la tienda de Bubbly!',niveles:['1','2','3','4','5'],aria:i=>T[i],porEdad:e=>e<4?0:e<5?1:2,jugar,red,dos:1,solo:1,
+dibujo:svg(`<ellipse cx="150" cy="204" rx="140" ry="9" fill="#2b1a52" opacity=".18"/><path d="M26 50H274V200H26z" fill="#8d5a2e"/><path d="M36 60H264V140H36z" fill="#fff1c2"/><path d="M36 98H264V105H36z" fill="#c98f55"/>${g('pan',48,64,38)+g('leche',100,60,40)+g('queso',152,64,36)+g('libro',208,60,38)+g('manzana',50,106,34)+g('platano',98,106,34)+g('zanahoria',150,104,38)+g('helado',206,104,38)}<path d="M14 140H286V156H14z" fill="#e3b27a"/><path d="M26 156H274V200H26z" fill="#c98f55"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${10+i*35} 14H${45+i*35}V46a17.500 14 0 0 1 -35 0z" fill="${i%2?'#fff':'#d9234a'}"/>`).join('')}<g transform="translate(122 146) scale(.9)">${mon(2).replace(/<\/?svg[^>]*>/g,'')}</g>`,'0 0 300 214')});
+}
+</script></body></html>
