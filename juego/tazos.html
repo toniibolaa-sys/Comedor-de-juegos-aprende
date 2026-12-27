@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Tazos</title>
+<meta name="claude:search" content="Juego de tazos infantil en español: se lanza la ficha pesada contra una pila de tazos cuando la marca pasa por el centro, y te quedas los que caen boca arriba. Con dibujos o con fotos propias, para uno o dos jugadores. También: pogs, chapas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>:root{--claro:#9fdccb}</style><link rel="stylesheet" href="comun.css">
+<style>
+#campo{flex:1;min-height:0;position:relative;perspective:900px;touch-action:manipulation;cursor:pointer}
+.tz{position:absolute;left:0;top:0;border-radius:50%;transform-style:preserve-3d}
+.tz>span{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2px #0003,inset 0 0 0 5px #fff,0 5px 6px #0004}
+.tz .c{background:repeating-conic-gradient(var(--q) 0 15deg,color-mix(in srgb,var(--q) 82%,#fff) 0 30deg)}.tz .c>*{width:74%;height:74%}.tz .c>img{width:86%;height:86%}
+.tz .d{transform:rotateX(180deg);background:radial-gradient(circle,#ffd23f 0 22%,#fff 23% 28%,#d9234a 29% 62%,#fff 63% 67%,#a3142f 68%)}
+#gordo{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff6cf,#e2ae3d 38%,#a8741c 78%,#7a5110);box-shadow:inset 0 0 0 6px #f4d27a,inset 0 0 0 9px #9a6a18,0 10px 12px #0005;display:grid;place-items:center;pointer-events:none}#gordo svg{width:52%}
+#pot{position:relative;height:46px;margin:0 20px 8px;border-radius:23px;background:linear-gradient(90deg,#e35b5b,#f2c230 30%,#3f9d5a 43% 57%,#f2c230 70%,#e35b5b);box-shadow:inset 0 0 0 4px #fff}#pot i{position:absolute;top:-6px;bottom:-6px;width:12px;margin-left:-6px;border-radius:6px;background:#2b1a52;box-shadow:0 0 0 3px #fff;left:50%}
+#tira{margin:0 20px 16px}
+#marca{display:flex;gap:10px;padding:0 12px 4px;justify-content:center}#marca b{border-radius:16px;padding:6px 16px;background:var(--card);font-size:18px}#marca.d b{color:#fff;opacity:.5}#marca.d b:first-child{background:var(--rojo)}#marca.d b+b{background:var(--azul)}#marca.d .t{opacity:1;box-shadow:0 0 0 4px #fff}
+.gan{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}.gan>*{width:58px;height:58px}
+@media(orientation:landscape) and (max-height:540px){#pie{display:flex;align-items:center;padding:0 12px 8px}#pot{flex:1;margin:0 14px}#tira{margin:0}}
+</style></head><body>
+<section id="juego" hidden><div class="barra"><button class="redondo" id="atras" aria-label="Dejar la partida"></button><p id="txt" role="status"></p></div><div id="marca"></div><div id="campo"></div><div id="pie" style="display:grid"><div id="pot" aria-hidden="true"><i></i></div><button class="main" id="tira">¡Tira!</button></div></section>
+<script src="comun.js"></script>
+<script>
+{
+const N=[5,7,9,12,15],TIROS=[6,6,6,7,7],VEL=[.9,1.15,1.4,1.7,2],Q=['#1b9aaa','#7a4fd0','#f0a11f','#e0588c','#3f9d5a','#2477c9'];
+let L=[],tiros,turno,pts,lock,tok=0,z,gz,t0,gan,W,H;
+const pos=()=>{const p=.5+.5*Math.sin((performance.now()-t0)/1000*Math.PI*VEL[niv]);return p};window.fuerza=()=>1-Math.abs(pos()-.5)*2;
+const ver=()=>{$('marca').className=jug>1?'d':'';$('marca').innerHTML=jug>1?pts.map((p,i)=>`<b class="${i===turno?'t':''}">${RED?(i===yo()?'Tú':'El otro'):i?'Azul':'Rojo'}: ${p}</b>`).join(''):`<b>Tuyos: ${pts[0]} de ${N[niv]}</b><b>Tiros: ${tiros}</b>`};
+const tf=(X,Y,rx,rz,s=1)=>`translate(${X-z/2}px,${Y-z/2}px) scale(${s}) rotateZ(${rz}deg) rotateX(${rx}deg)`;
+function mide(){const c=$('campo');W=c.clientWidth;H=c.clientHeight;if(!W||H<60)return false;z=Math.max(46,Math.min(110,Math.sqrt(W*H/(N[niv]*2.1)),H*.42));gz=z*.9;return true}
+/* pila en el centro, boca abajo */
+function pila(){L.forEach((o,i)=>{o.x=W/2+(i%3-1)*1.5;o.y=H*.55-i*Math.min(5,60/L.length);o.rx=180;o.rz=i*37%50-25;o.el.style.width=o.el.style.height=z+'px';o.el.style.zIndex=i;o.el.style.transform=tf(o.x,o.y,o.rx,o.rz)});const g=$('gordo');g.style.width=g.style.height=gz+'px';g.style.zIndex=60;g.style.transform=`translate(${W/2-gz/2}px,${Math.max(4,H*.55-z*.5-L.length*5-gz-6)}px)`;g.hidden=false}
+function listo(){lock=false;$('tira').disabled=ajeno(turno);$('txt').textContent=RED?(ajeno(turno)?'Tira el otro móvil':'Te toca: párala en el verde'):jug>1?`Tira ${turno?'azul':'rojo'}: párala en el verde`:'Tira cuando la marca pase por el verde';ver()}
+/* celdas barajadas para que no caigan todos encima */
+function sitios(n){const c=Math.max(2,Math.round(Math.sqrt(n*W/H))),f=Math.ceil(n/c),a=[];for(let i=0;i<c*f;i++)a.push({x:z/2+6+(W-z-12)*((i%c+.5)/c)+(Math.random()-.5)*z*.18,y:z/2+4+(H-z-8)*((Math.floor(i/c)+.5)/f)+(Math.random()-.5)*z*.18});return mix(a).slice(0,n)}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tira(ev,rem){if(lock||!L.length||ajeno(turno)&&!rem)return;lock=true;$('tira').disabled=true;const f=fuerza(),my=tok,g=$('gordo');tiros--;document.querySelector('#pot i').style.left=pos()*100+'%';
+ const y1=H*.55-L.length*4-gz/2;g.animate([{transform:g.style.transform},{transform:`translate(${W/2-gz/2}px,${-gz*.2}px) scale(1.35)`,offset:.45},{transform:`translate(${W/2-gz/2}px,${y1}px) scale(1)`}],{duration:calm?1:420,easing:'ease-in',fill:'forwards'});
+ setTimeout(()=>{if(my!==tok)return;nota(110,.25,.35);nota(1300,.06,.15);const P=sitios(L.length),pr=f>.86?.72:f>.6?.5:.26;let n=0;const cara=L.map(()=>Math.random()<pr);if(!cara.some(Boolean)&&f>.3)cara[rnd(L.length)]=true;if(tiros===0&&f>.86&&L.length<4)cara.fill(true);if(rem)rem.forEach((v,i)=>cara[i]=!!v);else if(RED)manda({c:cara.map(Number)});
+  L.forEach((o,i)=>{const s=P[i],up=cara[i],a=tf(o.x,o.y,o.rx,o.rz),rx=(up?0:180)+360*(1+rnd(2)),rz=rnd(80)-40;o.up=up;n+=up;const m=tf((o.x+s.x)/2,Math.min(o.y,s.y)-H*.16,o.rx+(rx-o.rx)*.55,rz/2,1.35);o.x=s.x;o.y=s.y;o.rx=up?0:180;o.rz=rz;const b=tf(s.x,s.y,rx,rz);o.el.animate([{transform:a},{transform:m,easing:'ease-in'},{transform:b}],{duration:calm?1:650+rnd(300),easing:'ease-out'});o.el.style.transform=tf(s.x,s.y,o.rx,rz);setTimeout(()=>my===tok&&nota(500+rnd(500),.05,.08),600+rnd(300))});
+  g.hidden=true;g.getAnimations().forEach(q=>q.cancel());
+  setTimeout(()=>{if(my!==tok)return;const G=L.filter(o=>o.up);pts[turno]+=n;gan[turno].push(...G.map(o=>o.it));L=L.filter(o=>!o.up);const t=n?n===1?'¡Uno boca arriba!':`¡${n} boca arriba!`:'Ninguno. ¡Otra vez!';$('txt').textContent=t;di(t);n?bien():mal();ver();
+   G.forEach((o,i)=>{const a=o.el.animate([{transform:tf(o.x,o.y,0,o.rz)},{transform:tf(o.x,o.y,0,0,1.2),offset:.4},{transform:tf(jug>1&&turno?W*.75:jug>1?W*.25:W/2,-z,0,0,.5)}],{duration:calm?1:800,delay:500+i*90,fill:'forwards',easing:'ease-in'});a.onfinish=()=>o.el.remove()});
+   setTimeout(()=>{if(my!==tok)return;if(!L.length||jug<2&&!tiros){fin();return}if(jug>1)turno=1-turno;mide();pila();listo()},1500+G.length*90)},1150)},calm?20:420)}
+function fin(){if(RED){const y=pts[yo()],o=pts[1-yo()];perdio=y<o;final(y===o?'¡Empate!':y>o?'¡Has ganado!':'Ha ganado el otro. ¡Revancha!',`<p>${y} a ${o}</p>`);return}const h=a=>`<div class="gan">${a.map(i=>i.h).join('')}</div>`;if(jug>1){final(pts[0]===pts[1]?'¡Empate!':`¡Gana el ${pts[0]>pts[1]?'rojo':'azul'}!`,`<p>Rojo ${pts[0]}, azul ${pts[1]}</p>`);return}if(L.length){perdio=true;final(`Tienes ${pts[0]} de ${N[niv]}. ¡Otra!`,h(gan[0]))}else final('¡Todos los tazos son tuyos!',h(gan[0]))}
+function jugar(){tok++;tiros=jug>1?99:TIROS[niv];turno=0;pts=[0,0];gan=[[],[]];const c=$('campo');c.innerHTML=`<div id="gordo">${svg('<path d="M30 4L38 22 58 24 43 37 48 57 30 46 12 57 17 37 2 24 22 22Z" fill="#fff3c4" stroke="#8a5e12" stroke-width="3" stroke-linejoin="round"/>')}</div>`;
+ L=mazo(N[niv]).slice(0,N[niv]).map((it,i)=>{const el=document.createElement('div');el.className='tz';el.style.setProperty('--q',Q[i%6]);el.innerHTML=`<span class="c">${it.h}</span><span class="d"></span>`;c.append(el);return{it,el}});t0=performance.now();mide();pila();listo();di('Tira cuando la marca pase por el verde')}
+const cuadro=()=>{requestAnimationFrame(cuadro);if(!lock&&!$('juego').hidden&&t0)document.querySelector('#pot i').style.left=pos()*100+'%'};
+$('tira').onclick=$('campo').onclick=()=>tira();$('atras').innerHTML=FLECHA;$('atras').onclick=()=>{tok++;inicio()};
+const ro=new ResizeObserver(()=>{if(L.length&&!lock&&mide())pila()});ro.observe($('campo'));
+const t=(k,X,Y,r,q,g)=>`<g transform="translate(${X} ${Y}) rotate(${g})"><circle cy="4" r="${r}" fill="#2b1a52" opacity=".3"/><circle r="${r}" fill="#fff"/><circle r="${r-5}" fill="${q}"/><g transform="scale(${r/42}) translate(-30 -30)">${DIB[k][1]}</g></g>`;
+arranca({titulo:'Tazos',saludo:'¡A los tazos! Te quedas los que caigan boca arriba.',fotos:1,dos:1,niveles:N.map(String),aria:i=>`${N[i]} tazos en la pila`,porEdad:e=>e<4?0:e<5?1:2,jugar,red:m=>{const f=()=>{if(!RED||!Array.isArray(m.c))return;if(!lock&&ajeno(turno))tira(null,m.c);else setTimeout(f,120)};f()},
+dibujo:svg(`${[0,1,2,3,4].map(i=>`<ellipse cx="84" cy="${166-i*9}" rx="60" ry="17" fill="${['#d9234a','#fff','#2477c9','#ffd23f','#fff'][i]}" stroke="#2b1a52" stroke-width="2"/>`).join('')}${t('pez',70,74,46,'#7a4fd0',-10)+t('estrella',216,136,50,'#1b9aaa',14)+t('cohete',176,54,44,'#f0a11f',10)}`,'0 0 290 192')});cuadro();
+}
+</script></body></html>

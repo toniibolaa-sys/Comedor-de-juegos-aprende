@@ -1,0 +1,35 @@
+:root{color-scheme:light dark;--bg:light-dark(var(--claro),#20365c);--ink:light-dark(#2b1a52,#fff6e0);--card:light-dark(#fff,#162743);--rojo:#d9234a;--azul:#1763ad;--teal:light-dark(#0f7f90,#59d3df)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 Andika,"Trebuchet MS",sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,8.6vw,48px);line-height:1.05;text-wrap:balance}h2{font-size:clamp(26px,7vw,38px);line-height:1.08;text-wrap:balance}
+[hidden]{display:none!important}svg,img{display:block}
+button,.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:0;border-radius:22px;min-height:48px;padding:8px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+.main{background:var(--rojo);color:#fff;font-size:23px;min-height:64px;border-radius:26px;box-shadow:0 6px 0 #93122f}
+.main:active{transform:translateY(4px);box-shadow:0 2px 0 #93122f}
+button:focus-visible,.btn:focus-within,input:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.redondo{width:52px;height:52px;padding:0;border-radius:50%;flex:none}.redondo svg{width:28px}
+#inicio,#album,#fin,#sala2{position:fixed;inset:0;overflow:auto;background:var(--bg);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;text-align:center}
+#sala2{z-index:9}.cod{display:flex;gap:10px}.cod b{width:64px;height:80px;border-radius:16px;background:var(--card);display:grid;place-items:center;font-size:46px;box-shadow:0 5px 0 #0002}.redes{font-size:15px}
+#volver{position:fixed;left:12px;top:12px;z-index:3}
+#dib{width:min(74vw,300px,38vh)}#dib svg{width:100%;height:auto;overflow:visible}
+.ops{display:grid;gap:8px;width:min(100%,420px)}.ops>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.ops button{padding:8px 4px;position:relative}#ns button{font-size:22px}#ns svg{position:absolute;right:-3px;top:-8px;width:24px}.ops button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#js:has(button:nth-child(5)){grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}#js button:nth-child(5){grid-column:1/-1}
+.lin{display:grid;gap:12px;width:min(100%,420px)}
+.nota{font-size:15px;max-width:34em;text-wrap:balance}
+#juego{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);touch-action:manipulation}
+.barra{display:flex;gap:10px;align-items:center;padding:10px 12px}.barra p{flex:1;text-align:center;font-weight:700;font-size:clamp(17px,4.4vw,23px);line-height:1.15;text-wrap:balance}
+.foto{border-radius:50%;object-fit:cover;aspect-ratio:1;box-shadow:0 0 0 3px #fff,0 0 0 4px #2b1a5233}
+#fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px;width:min(100%,720px)}
+#fotos>div{position:relative;display:grid;gap:6px}#fotos img{width:100%;border-radius:18px;aspect-ratio:1;object-fit:cover}
+#fotos input{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--teal);border-radius:12px;min-height:44px;width:100%;text-align:center;padding:2px 6px}
+#fotos button{position:absolute;right:-6px;top:-8px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;box-shadow:0 2px 6px #0004}#fotos button.ok{background:var(--rojo);color:#fff;width:auto;padding:0 12px;border-radius:22px;font-size:15px}
+#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.mal{animation:mal .35s}@keyframes mal{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pista{animation:pis .7s infinite}@keyframes pis{50%{transform:scale(1.16)}}
+@media(orientation:landscape) and (max-height:540px){#inicio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 24px;align-content:center;justify-items:center}#dib{grid-row:1/span 6;width:min(38vw,70vh)}#inicio h1{font-size:28px}.barra{padding:6px 12px}.main{min-height:52px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

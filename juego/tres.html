@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>3 en raya</title>
+<meta name="claude:search" content="3 en raya infantil en español sobre un tablero de madera. Se juega contra el oso, con tres dificultades, o entre dos personas, y las fichas pueden ser las fotos de la familia. También: tres en línea, tic tac toe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>:root{--claro:#a7d8a0}</style><link rel="stylesheet" href="comun.css">
+<style>
+#mesa{flex:1;display:grid;place-items:center;padding:8px 14px 18px}
+#tab{width:min(92vw,62vh,560px);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%;padding:4%;border-radius:26px;background:linear-gradient(160deg,#e9c08d,#cf9a61);box-shadow:0 10px 0 #96653a,0 18px 26px #0004;position:relative}
+#tab button{padding:0;min-height:0;aspect-ratio:1;border-radius:16px;background:#6d4527;box-shadow:inset 0 6px 8px #0006,inset 0 -2px 0 #ffffff22}
+#tab button>*{width:78%;height:78%;filter:drop-shadow(0 5px 3px #0006);animation:cae .3s}@keyframes cae{from{transform:translateY(-60px) scale(1.3);opacity:0}}
+#tab img{border:6px solid var(--b);box-shadow:none}#tab .gana{background:#ffe27a}
+#marca{display:flex;gap:10px;padding:0 12px}#marca div{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:20px;background:var(--card);padding:6px;font-weight:700;font-size:22px;opacity:.55}#marca div>:first-child{width:44px;height:44px}#marca .t{opacity:1;box-shadow:0 0 0 4px var(--ink)}
+@media(orientation:landscape) and (max-height:540px){#juego{display:grid;grid-template:auto auto 1fr/minmax(0,1fr) auto}#mesa{grid-area:1/2/4/3;padding:10px}#tab{width:92vh}#marca{flex-direction:column}}
+</style></head><body>
+<section id="juego" hidden><div class="barra"><button class="redondo" id="atras" aria-label="Dejar la partida"></button><p id="txt" role="status"></p></div><div id="marca"></div><div id="mesa"><div id="tab"></div></div></section>
+<script src="comun.js"></script>
+<script>
+{
+const X=svg('<path d="M13 13L47 47M47 13L13 47" stroke="#8f1230" stroke-width="15" stroke-linecap="round" transform="translate(0 2)"/><path d="M13 13L47 47M47 13L13 47" stroke="#e23b52" stroke-width="13" stroke-linecap="round"/><path d="M12 11L22 21M46 11L36 21" stroke="#ff9fb0" stroke-width="3" stroke-linecap="round"/>'),O=svg('<circle cx="30" cy="32" r="19" fill="none" stroke="#0e4478" stroke-width="13"/><circle cx="30" cy="30" r="19" fill="none" stroke="#2f86dd" stroke-width="13"/><path d="M15 23Q20 13 30 12" stroke="#a9d4ff" stroke-width="3" fill="none" stroke-linecap="round"/>');
+const LI=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],META=3;
+let T,turno,lock,pts,sale,F,tok=0;
+const linea=t=>LI.find(l=>t[l[0]]!=null&&t[l[0]]===t[l[1]]&&t[l[0]]===t[l[2]]),libres=t=>t.map((x,i)=>x==null?i:-1).filter(i=>i>=0);
+const nom=i=>F[i].n||(jug<2&&i?'el oso':RED?(i===yo()?'tú':'el otro'):i?'el azul':'el rojo');
+/* el oso: fácil juega al azar, medio ve jugadas de una, difícil no pierde */
+function mm(t,j){const g=linea(t);if(g)return{v:t[g[0]]===1?10-0:-10};const l=libres(t);if(!l.length)return{v:0};let b=null;for(const i of mix(l)){t[i]=j;const v=mm(t,1-j).v*.9;t[i]=null;if(!b||(j?v>b.v:v<b.v))b={i,v}}return b}
+const una=(t,j)=>libres(t).find(i=>{t[i]=j;const g=linea(t);t[i]=null;return g});
+function osoJ(){const l=libres(T),[g,b,m]=[[.3,0,0],[.75,.3,0],[1,.75,0],[1,1,.45],[1,1,1]][niv];if(Math.random()<m)return mm([...T],1).i;return(Math.random()<g?una(T,1):undefined)??(Math.random()<b?una(T,0):undefined)??pick(l)}
+window.mejor=t=>mm(t,1).i;
+const a=t=>t.startsWith('el ')?'al '+t.slice(3):'a '+t;
+const ver=()=>{$('marca').innerHTML=[0,1].map(i=>`<div class="${turno===i&&!lock?'t':''}">${F[i].h}<span>${pts[i]}</span></div>`).join('');$('txt').textContent=jug<2?(turno?'Piensa el oso…':'Te toca. Haz tres seguidas'):RED?(ajeno(turno)?'Le toca al otro móvil':'Te toca'):`Le toca ${a(nom(turno))}`};
+function ronda(){T=Array(9).fill(null);turno=sale;lock=false;$('tab').innerHTML=T.map((_,i)=>`<button data-i="${i}" aria-label="Casilla ${i+1}"></button>`).join('');ver();if(jug<2&&turno)piensa()}
+function piensa(){const my=tok;setTimeout(()=>{if(my===tok&&turno===1&&!lock)pon(osoJ())},900)}
+function pon(i){if(T[i]!=null||lock)return;T[i]=turno;const b=$('tab').children[i];b.innerHTML=F[turno].h;b.setAttribute('aria-label',`Casilla ${i+1}: ${nom(turno)}`);nota(turno?330:440,.12);const g=linea(T),my=tok;
+ if(g||!libres(T).length){lock=true;ver();if(g){pts[turno]++;g.forEach(k=>$('tab').children[k].classList.add('gana'));jug<2&&turno?mal():bien();ver()}const t=!g?'¡Empate!':jug<2?(turno?'Esta es para el oso':'¡Tres en raya!'):RED?(ajeno(turno)?'Punto para el otro':'¡Tres en raya!'):`¡Punto para ${nom(turno)}!`;$('txt').textContent=t;di(t);
+  setTimeout(()=>{if(my!==tok)return;const w=pts.findIndex(p=>p>=META);if(w>=0){if(jug<2&&w){$('juego').hidden=false;finOso()}else if(ajeno(w))perdio=true;final(jug<2?'¡Has ganado al oso!':RED?(ajeno(w)?'Ha ganado el otro. ¡Revancha!':'¡Has ganado!'):`¡Gana ${nom(w)}!`,`<p>${pts[0]} a ${pts[1]}</p>`);return}sale=1-sale;ronda()},1700);return}
+ turno=1-turno;ver();if(jug<2&&turno)piensa()}
+/* perder no da sobre ni confeti, pero anima a seguir */
+function finOso(){perdio=true;final('Ha ganado el oso. ¡Otra!',`<p>${pts[0]} a ${pts[1]}</p>`)}
+$('tab').onclick=e=>{const b=e.target.closest('button');if(b&&!(jug<2&&turno)&&!ajeno(turno)&&!lock&&T[b.dataset.i]==null){manda({i:+b.dataset.i,k:T.filter(x=>x!=null).length});pon(+b.dataset.i)}};
+function jugar(){tok++;const f=(RED?[]:mix(fotos)).map(x=>({n:x.n,u:x.u})),fi=(i,def)=>{const x=f[i];return x?{n:x.n,h:`<img class="foto" alt="" style="--b:${i?'#2f86dd':'#e23b52'}" src="${x.u}">`}:{h:def}};
+ F=[fi(0,X),jug<2?{h:CFG.per.oso?`<img alt="" class="foto" style="--b:#2f86dd;object-fit:contain;background:#dff0ff" src="data:image/svg+xml,${encodeURIComponent(CFG.per.oso)}">`:O}:fi(1,O)];pts=[0,0];sale=0;ronda();di(jug<2?'Te toca. Haz tres seguidas':RED?(yo()?'Empieza el otro móvil':'Empiezas tú'):`Empieza ${nom(0)}`)}
+$('atras').innerHTML=FLECHA;$('atras').onclick=()=>{tok++;inicio()};
+arranca({titulo:'3 en raya',saludo:'Tres en raya. ¿Ganas al oso?',fotos:1,dos:1,niveles:[1,2,3,4,5],aria:i=>['El oso está muy distraído','El oso empieza a fijarse','El oso casi siempre te tapa','El oso piensa mucho','El oso no se equivoca nunca: intenta empatar'][i],porEdad:e=>e<4?0:e<5?1:2,jugar,red:m=>{const f=()=>{if(!lock&&ajeno(turno))pon(m.i);else setTimeout(f,150)};f()},
+dibujo:svg(`<ellipse cx="100" cy="194" rx="96" ry="8" opacity=".2"/><rect x="10" y="10" width="180" height="180" rx="18" fill="#a8743f"/><rect x="10" y="6" width="180" height="178" rx="18" fill="#e3b27a"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${22+c*54}" y="${18+r*54}" width="48" height="48" rx="8" fill="#6d4527"/>`).join('')).join('')}${[[0,0,X],[1,0,O],[1,1,X],[2,1,O],[2,2,X],[0,2,O]].map(([c,r,h])=>`<g transform="translate(${26+c*54} ${21+r*54}) scale(.67)">${h.replace(/<\/?svg[^>]*>/g,'')}</g>`).join('')}`,'0 0 200 204')});
+}
+</script></body></html>

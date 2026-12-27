@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Parejas con fotos</title>
+<meta name="claude:search" content="Juego de memoria infantil en español: se giran cartas para encontrar parejas hechas con las fotos de la familia o con dibujos. Cinco niveles, para uno o dos jugadores. También: memory, concentración.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>:root{--claro:#ffa9c4}</style><link rel="stylesheet" href="comun.css">
+<style>
+#mesa{flex:1;position:relative;margin:4px 10px 12px}
+.carta{position:absolute;padding:0;background:none;min-height:0;border-radius:16%;perspective:700px}
+.carta>span{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .35s;display:grid;place-items:center;overflow:hidden}
+.carta .a{background:#7a3fb8 radial-gradient(circle at 50% 50%,#ffd23f 0 13%,#fff 14% 19%,transparent 20%);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 8px #5b2b90}
+.carta .b{background:#fff;transform:rotateY(180deg);box-shadow:inset 0 0 0 4px #7a3fb8}
+.carta.v .a{transform:rotateY(180deg)}.carta.v .b{transform:none}
+.carta .b>svg{width:76%;height:76%}.carta .b>img{width:100%;height:100%;border-radius:14px;box-shadow:inset 0 0 0 4px #7a3fb8}
+.carta.ya .b{box-shadow:inset 0 0 0 6px #3f9d5a}.carta.ya.j1 .b{box-shadow:inset 0 0 0 7px var(--rojo)}.carta.ya.j2 .b{box-shadow:inset 0 0 0 7px var(--azul)}.carta.ya .foto{padding:6px}
+#marca{display:flex;gap:10px;padding:0 12px 6px}#marca b{flex:1;text-align:center;border-radius:16px;padding:6px;color:#fff;background:var(--rojo);opacity:.45}#marca b+b{background:var(--azul)}#marca .t{opacity:1;box-shadow:0 0 0 4px #fff}
+</style></head><body>
+<section id="juego" hidden><div class="barra"><button class="redondo" id="atras" aria-label="Dejar la partida"></button><p id="txt" role="status"></p></div><div id="marca"></div><div id="mesa"></div></section>
+<script src="comun.js"></script>
+<script>
+{
+const N=[3,4,6,8,10];let cartas=[],abiertas=[],lock=false,tries=0,hechas=0,turno=0,pts=[0,0],tok=0;
+const texto=()=>{$('txt').textContent=RED?(ajeno(turno)?'Le toca al otro móvil':'Te toca'):jug>1?`Turno del ${turno?'azul':'rojo'}`:`${hechas} de ${N[niv]} parejas`;$('marca').hidden=jug<2;$('marca').innerHTML=pts.map((p,i)=>`<b class="${i===turno?'t':''}">${RED?(i===yo()?'Tú':'El otro'):i?'Azul':'Rojo'}: ${p}</b>`).join('')};
+function coloca(){const m=$('mesa'),W=m.clientWidth,H=m.clientHeight,n=cartas.length;if(!n||W<50||H<50)return;let best=0,c=2;for(let k=2;k<=n;k++){const z=Math.min(W/k,H/Math.ceil(n/k));if(z>best+.5){best=z;c=k}}
+ const f=Math.ceil(n/c),z=Math.min(best,190),s=z*.92;cartas.forEach((o,i)=>{const r=i/c|0,en=r===f-1?n-c*(f-1):c;o.el.style.cssText=`left:${W/2+(i%c-en/2)*z+z*.04}px;top:${H/2+(r-f/2)*z+z*.04}px;width:${s}px;height:${s}px`})}
+function jugar(){tok++;const p=mazo(N[niv]).slice(0,N[niv]);cartas=mix([...p,...p]).map((it,i)=>{const el=document.createElement('button');el.className='carta';el.setAttribute('aria-label','Carta '+(i+1));el.innerHTML=`<span class="a"></span><span class="b">${it.h}</span>`;const o={it,el};el.onclick=()=>{if(ajeno(turno)||lock||o.ya||abiertas.includes(o))return;manda({i});gira(o,i)};return o});
+ $('mesa').replaceChildren(...cartas.map(o=>o.el));abiertas=[];lock=false;tries=hechas=turno=0;pts=[0,0];texto();coloca();di('Busca las parejas')}
+function gira(o,i){if(lock||o.ya||abiertas.includes(o))return;o.el.classList.add('v');o.el.setAttribute('aria-label',o.it.n||'Foto');abiertas.push(o);nota(420,.08);if(o.it.n)di(o.it.n);if(abiertas.length<2)return;lock=true;tries++;const[a,b]=abiertas,my=tok,ok=a.it.k===b.it.k;
+ setTimeout(()=>{if(my!==tok)return;abiertas=[];lock=false;if(ok){a.ya=b.ya=1;hechas++;pts[turno]++;for(const x of[a,b])x.el.classList.add('ya',jug>1?'j'+(turno+1):'solo');bien();if(hechas===N[niv]){texto();setTimeout(()=>{if(my===tok)fin()},900);return}}
+  else{for(const x of[a,b]){x.el.classList.remove('v');x.el.setAttribute('aria-label','Carta '+(cartas.indexOf(x)+1))}if(jug>1){turno=1-turno;di(RED?(ajeno(turno)?'Le toca al otro':'Te toca'):`Turno del ${turno?'azul':'rojo'}`)}}texto()},ok?450:CFG.edad<4?1700:1200)}
+function fin(){const[r,a]=pts;if(RED){const y=pts[yo()],o=pts[1-yo()];perdio=y<o;final(y===o?'¡Empate!':y>o?'¡Has ganado!':'Ha ganado el otro. ¡Revancha!',`<p>${y} a ${o}</p>`);return}jug>1?final(r===a?'¡Empate!':`¡Gana el ${r>a?'rojo':'azul'}!`,`<p>Rojo ${r}, azul ${a}</p>`):final('¡Todas las parejas!',`<p>Las has encontrado en ${tries} intentos.</p>`)}
+$('atras').innerHTML=FLECHA;$('atras').onclick=()=>{tok++;inicio()};
+const ro=new ResizeObserver(coloca);ro.observe($('mesa'));
+const c=(x,g,f,b)=>`<g transform="translate(${x} 18) rotate(${g} 45 55)"><rect width="90" height="110" rx="14" fill="${f}"/>${b}</g>`;
+arranca({titulo:'Parejas con fotos',saludo:'Parejas. ¿Las encuentras todas?',fotos:1,dos:1,niveles:N.map(String),aria:i=>`${N[i]} parejas`,porEdad:e=>e<3?0:e<4?1:e<5?2:3,jugar,red:m=>{const f=()=>{const o=cartas[m.i];if(!o)return;if(!lock&&ajeno(turno))gira(o,m.i);else setTimeout(f,150)};f()},
+dibujo:svg(`<ellipse cx="150" cy="146" rx="130" ry="10" fill="#2b1a52" opacity=".16"/>`+c(20,-12,'#7a3fb8','<rect x="7" y="7" width="76" height="96" rx="9" fill="none" stroke="#fff" stroke-width="4"/><circle cx="45" cy="55" r="16" fill="#ffd23f"/>')+c(190,12,'#fff','<circle cx="45" cy="55" r="32" fill="#8fe0ff"/><circle cx="45" cy="50" r="19" fill="#f3cf9c"/><path d="M25 48Q26 26 45 28T65 48Q54 44 48 36Q40 46 25 48" fill="#8d4a1f"/><circle cx="38" cy="52" r="2.500" fill="#2b1a52"/><circle cx="52" cy="52" r="2.500" fill="#2b1a52"/><path d="M38 59q7 6 14 0" stroke="#2b1a52" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M26 82q19-20 38 0" fill="#d9234a"/>')+c(105,0,'#fff','<circle cx="45" cy="55" r="32" fill="#8fe0ff"/><circle cx="45" cy="50" r="19" fill="#f3cf9c"/><path d="M25 48Q26 26 45 28T65 48Q54 44 48 36Q40 46 25 48" fill="#8d4a1f"/><circle cx="38" cy="52" r="2.500" fill="#2b1a52"/><circle cx="52" cy="52" r="2.500" fill="#2b1a52"/><path d="M38 59q7 6 14 0" stroke="#2b1a52" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M26 82q19-20 38 0" fill="#d9234a"/>'),'0 0 300 160')});
+}
+</script></body></html>
